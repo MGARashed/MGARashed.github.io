@@ -51,6 +51,9 @@ nav a:hover{color:var(--red)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;background:#e2b600;color:#2b2b2b;font-weight:600;font-size:15px;text-decoration:none}
 .btn.ghost{background:transparent;color:#fff;border:1.5px solid #ffffff88}
 .btn:hover{background:#fff;color:#1c1c1c;border-color:#fff}
+.who{display:flex;gap:24px;align-items:center}
+.avatar{width:clamp(96px,12vw,150px);height:clamp(96px,12vw,150px);border-radius:50%;object-fit:cover;border:4px solid var(--sun);flex:none}
+@media(max-width:600px){.who{flex-direction:column;align-items:flex-start;gap:16px}}
 .plate{position:relative;height:clamp(260px,34vw,400px);margin-top:28px}
 .plate svg{position:absolute;inset:0;width:100%;height:100%}
 .cap{font-size:13px;color:#e9d9a6;padding:10px 0 18px}
@@ -164,6 +167,7 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
     <a href="#career">Career</a>
     <a href="#awards">Awards</a>
     <a href="#media">Media</a>
+    <a href="#training">Training</a>
     <a href="#contact">Contact</a>
   </div>
 </nav>
@@ -171,10 +175,13 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
 <header class="band hero" id="top">
   <div class="wrap">
     <div class="top">
-      <div>
+      <div class="who">
+        <img class="avatar" src="profile.jpg" alt="Md Golam Azam" width="150" height="150">
+        <div>
         <h1>Md Golam Azam</h1>
         <p class="role">Plant geneticist working on apple genomics</p>
         <p class="role" style="font-size:16px;margin-top:8px">Inaugural John Cripps Horticulture Scholar · Research Training Program (RTP) Scholar</p>
+        </div>
       </div>
       <div>
         <p>PhD candidate at the UWA Institute of Agriculture, The University of Western Australia, and Scientific Officer at the Bangladesh Agricultural Research Institute (BARI). I use long-read genome assembly, resequencing and multi-omics to understand how somatic mutations change fruit colour in the apple cultivar Cripps Pink.</p>
@@ -398,11 +405,20 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
         <h3>During my PhD</h3>
         <ul class="trn">
           <li><b>Nanopore sequencing workshop (3 days)</b><span>Curtin University, Perth · 17–19 November 2026</span></li>
+          <li><b>From Notes to Draft: Academic Writing (full-day workshop)</b><span>Graduate Research School, UWA · September 2026</span></li>
           <li><b>Foundations of Quantitative Breeding (13 modules, ~30 hours)</b><span>ARC Training Centre in Predictive Breeding, The University of Queensland · June 2026</span></li>
+          <li><b>Staying on Track: Productivity Skills for Researchers</b><span>Graduate Research School, UWA · May 2026</span></li>
+          <li><b>Putting It All Together: Preparing Your Full Thesis Draft</b><span>Graduate Research School, UWA · May 2026</span></li>
+          <li><b>Presenting with Confidence: Essential Conference Skills</b><span>Graduate Research School, UWA · April 2026</span></li>
+          <li><b>Publishing Your Research: Writing and Submission Essentials</b><span>Graduate Research School, UWA · April 2026</span></li>
+          <li><b>AI for Researchers: Unlocking New Potentials and Avoiding Pitfalls (workshop)</b><span>HDR Festival, UWA · November 2025</span></li>
           <li><b>Online Connect: Research Images</b><span>Graduate Research School, UWA · May 2025</span></li>
+          <li><b>Academic Writing Efficiency</b><span>Graduate Research School, UWA · March 2025</span></li>
           <li><b>Reading and Notetaking</b><span>Graduate Research School, UWA · March 2025</span></li>
           <li><b>Critical Reading and Writing</b><span>Sage Campus · September 2024</span></li>
+          <li><b>Publishing a Journal Paper (workshop)</b><span>Graduate Research School, UWA · September 2024</span></li>
           <li><b>Choosing a Journal</b><span>Sage Campus · August 2024</span></li>
+          <li><b>Research Proposal Workshop</b><span>Graduate Research School, UWA · May 2024</span></li>
         </ul>
       </div>
       <div>
