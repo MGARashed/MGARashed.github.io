@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md Golam Azam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-academic: confident, warm, precise
+   IDEA a fruit-breeder's specimen plate: Cripps Pink and its colour sports laid out over a chromosome ideogram
+   PICTURE six drawn apples from yellow to deep red resting on 17 chromosome bars
+   COLOUR white ground, Cripps Pink red leads in full-width bands, leaf green support, sunlit yellow accent
+   TYPE DM Serif Display + Inter
+   LAYOUT laptop: title band across top, specimen plate full width beneath; phone: name, plate, links */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121212);
+--ink:light-dark(#1c1c1c,#f2f0ea);
+--soft:light-dark(#5a5a5a,#bdbab2);
+--red:light-dark(#8a6a00,#e2b600);
+--deep:light-dark(#2b2b2b,#1c1c1c);
+--leaf:light-dark(#2d6a3a,#7fc28d);
+--sun:#e2b600;
+--panel:light-dark(#f6f5f1,#1b1b1b);
+--line:light-dark(#e4e1d8,#333333)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:18px}
+h3{font-size:24px;margin-bottom:8px}
+p{margin:0 0 14px;max-width:68ch}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:relative;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:20px;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 0}
+nav a:hover{color:var(--red)}
+.hero{background:var(--deep);color:#f7f5ef;padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.hero .role{font-size:19px;color:#e9d9a6;margin:14px 0 0}
+.hero p{color:#ecebe6}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;background:#e2b600;color:#2b2b2b;font-weight:600;font-size:15px;text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid #ffffff88}
+.btn:hover{background:#fff;color:#1c1c1c;border-color:#fff}
+.who{display:flex;gap:24px;align-items:center}
+.avatar{width:clamp(96px,12vw,150px);height:clamp(96px,12vw,150px);border-radius:50%;object-fit:cover;border:4px solid var(--sun);flex:none}
+@media(max-width:600px){.who{flex-direction:column;align-items:flex-start;gap:16px}}
+.facthead{padding:clamp(28px,4vw,48px) max(5vw,16px) 18px}
+.facthead h2{margin-bottom:8px}
+.facthead p{color:var(--soft);margin:0}
+@media(min-width:900px){nav{position:sticky}}
+@media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:last-child:nth-child(odd){grid-column:1/-1}}
+.plate{position:relative;height:clamp(260px,34vw,400px);margin-top:28px}
+.plate svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:13px;color:#e9d9a6;padding:10px 0 18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:2px;background:var(--line);border-block:1px solid var(--line)}
+.facts div{background:var(--bg);padding:22px max(2vw,16px)}
+.facts strong{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);color:var(--red);line-height:1.1;white-space:nowrap}
+.facts span{font-size:14px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.exps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.exp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column}
+.exp svg{width:100%;height:92px;margin-bottom:14px}
+.exp .n{font-size:14px;color:var(--leaf);font-weight:600;margin-bottom:4px}
+.exp p{font-size:15px}
+.exp ul{margin:auto 0 0;padding-left:18px;font-size:14px;color:var(--soft)}
+.green{background:var(--leaf);color:#fff}
+.green h2,.green h3{color:#fff}
+.green p{color:#eaf6ec}
+.green a{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:#ffffff1f;border:1px solid #ffffff44;border-radius:999px;padding:5px 12px;font-size:14px;color:#fff}
+.pubs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pubs li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tag{align-self:start;justify-self:start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--panel);color:var(--red);border:1px solid var(--line);white-space:nowrap}
+.tag.g{color:var(--leaf)}
+.pubs h3{font-family:Inter,system-ui,sans-serif;font-size:17px;font-weight:600;line-height:1.4;margin:0 0 4px}
+.pubs p{font-size:15px;color:var(--soft);margin:0}
+.note{font-size:14px;color:var(--soft);margin-top:16px}
+.art{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.art li{display:grid;grid-template-columns:4em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.art .yr{font-family:"DM Serif Display",Georgia,serif;font-size:22px;color:var(--red);line-height:1.2}
+.art .t{font-weight:600;display:block;margin-bottom:2px}
+.art .a{color:var(--soft)}
+.art .j{font-style:italic}
+.trn{list-style:none;margin:0;padding:0}
+.trn li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.trn b{display:block;font-weight:600}
+.trn span{font-size:14px;color:var(--soft)}
+.gal{column-count:3;column-gap:18px;margin-top:24px}
+.gal figure{margin:0 0 20px;break-inside:avoid}
+.gal .ph{border-radius:14px;overflow:hidden;background:var(--line)}
+.gal .ph img{width:100%;height:auto;display:block}
+.gal figcaption{font-size:15px;margin-top:8px}
+.gal figcaption span{display:block;font-size:13px;color:var(--soft)}
+@media(max-width:900px){.gal{column-count:2}}
+@media(max-width:480px){.gal{column-count:1}}
+.admin{margin-top:28px;padding:20px;border:2px dashed var(--red);border-radius:14px;background:var(--bg)}
+.admin h3{font-size:22px;margin-bottom:12px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;margin-bottom:14px}
+.fields .wide{grid-column:1/-1}
+.fields label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
+.fields input,.fields select{font:16px Inter,system-ui,sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.go{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:10px 20px;border:0;border-radius:999px;background:var(--red);color:#fff;cursor:pointer}
+.go:disabled{opacity:.6;cursor:wait}
+.msg{font-size:14px;color:var(--soft)}
+.del{font:600 13px Inter,system-ui,sans-serif;margin-top:6px;padding:6px 12px;min-height:32px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--red);cursor:pointer}
+@media(max-width:700px){.fields{grid-template-columns:minmax(0,1fr)}}
+.trn2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px}
+@media(max-width:760px){.trn2{grid-template-columns:minmax(0,1fr)}}
+.media{margin:0 0 18px}
+.media img{width:100%;height:auto;display:block;border-radius:14px}
+.media figcaption{font-size:13px;color:var(--soft);margin-top:8px;line-height:1.5}
+.press{display:grid;gap:10px}
+.press a{display:block;padding:14px 18px;border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--panel)}
+.press a:hover{border-color:var(--sun)}
+.press span{display:block;font-size:13px;color:var(--soft)}
+.press b{display:block;font-size:16px;line-height:1.35;margin-top:2px}
+.award{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:8px}
+.award div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.award b{display:block;font-size:16px}
+.award span{font-size:14px;color:var(--soft)}
+@media(max-width:600px){.art li{grid-template-columns:minmax(0,1fr);gap:2px}.award{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td code{font-size:14px;overflow-wrap:anywhere}
+.timeline{list-style:none;margin:0;padding:0;border-left:3px solid var(--red)}
+.timeline li{position:relative;padding:0 0 22px 22px}
+.timeline li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--red)}
+.timeline .when{font-size:14px;color:var(--soft);font-weight:600}
+.timeline h3{font-family:Inter,system-ui,sans-serif;font-size:17px;font-weight:600;margin:2px 0}
+.timeline p{font-size:15px;margin:0}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.people div{border-top:3px solid var(--sun);padding-top:10px;font-size:15px}
+.people b{display:block}
+.people span{color:var(--soft);font-size:14px}
+footer{background:var(--deep);color:#ecebe6}
+footer h2{color:#fff}
+footer .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
+footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
+.prof{display:grid;gap:10px}
+.prof a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:52px;padding:12px 18px;border-radius:12px;background:#ffffff14;border:1px solid #ffffff33;color:#fff;text-decoration:none;font-weight:600}
+.prof a span{font-weight:400;font-size:14px;color:#e9d9a6;overflow-wrap:anywhere;text-align:right}
+.prof a:hover{background:#ffffff26}
+@media(max-width:900px){.exps{grid-template-columns:minmax(0,1fr)}.exp svg{height:80px}}
+@media(max-width:760px){.hero .top,.two,footer .grid{grid-template-columns:minmax(0,1fr)}.people{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a{font-size:14px}.pubs li{grid-template-columns:minmax(0,1fr);gap:8px}table{font-size:13px}th,td{padding:8px 6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sway{animation:none!important}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <b>M. G. Azam</b>
+    <a href="#research">Research</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#publications">Publications</a>
+    <a href="#data">Data &amp; code</a>
+    <a href="#career">Career</a>
+    <a href="#awards">Awards</a>
+    <a href="#media">Media</a>
+    <a href="#training">Training</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div class="who">
+        <img class="avatar" src="profile.jpg" alt="Md Golam Azam" width="150" height="150">
+        <div>
+        <h1>Md Golam Azam</h1>
+        <p class="role">Plant geneticist working on apple genomics</p>
+        <p class="role" style="font-size:16px;margin-top:8px">Inaugural John Cripps Horticulture Scholar · Research Training Program (RTP) Scholar</p>
+        </div>
+      </div>
+      <div>
+        <p>PhD candidate at the UWA Institute of Agriculture, The University of Western Australia, and Scientific Officer at the Bangladesh Agricultural Research Institute (BARI). I use long-read genome assembly, resequencing and multi-omics to understand how somatic mutations change fruit colour in the apple cultivar Cripps Pink.</p>
+        <div class="links">
+          <a class="btn" href="mailto:md.azam@research.uwa.edu.au">Email me</a>
+          <a class="btn ghost" href="https://scholar.google.com/citations?user=3GdARIYycJYC&amp;hl=en">Google Scholar</a>
+          <a class="btn ghost" href="https://orcid.org/0000-0002-0183-650X">ORCID</a>
+          <a class="btn ghost" href="https://www.researchgate.net/profile/Md-Azam-4">ResearchGate</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/md-golam-azam-496b5a158/">LinkedIn</a>
+          <a class="btn ghost" href="https://github.com/MGARashed">GitHub</a>
+        </div>
+      </div>
+    </div>
+    <div class="plate" aria-label="Illustration of six Cripps Pink colour forms, from yellow to deep red, resting above a 17-chromosome ideogram">
+      <svg id="plate" role="img"></svg>
+    </div>
+    <div class="cap">Cripps Pink and its somatic colour mutants, drawn over the 17 chromosomes of the apple genome.</div>
+  </div>
+</header>
+
+<div class="facthead">
+  <div class="wrap">
+    <h2>The Cripps Pink genome at a glance</h2>
+    <p>Key figures from the haplotype-resolved, chromosome-level genome assembly I built for Cripps Pink (PhD Experiment 1).</p>
+  </div>
+</div>
+<section class="facts" aria-label="Cripps Pink genome at a glance">
+  <div><strong>657.5 Mb</strong><span>primary assembly, Cripps Pink</span></div>
+  <div><strong>17</strong><span>chromosome-scale pseudomolecules per haplotype</span></div>
+  <div><strong>~38 Mb</strong><span>scaffold N50</span></div>
+  <div><strong>98.5%</strong><span>genome BUSCO completeness</span></div>
+  <div><strong>QV ~58</strong><span>Merqury consensus quality</span></div>
+</section>
+
+<section class="band" id="research">
+  <div class="wrap">
+    <h2>Research</h2>
+    <p>Many of the world's apple cultivars began as bud sports: a branch that carries a somatic mutation and bears fruit that looks different from the rest of the tree. My PhD, <em>Characterising Cripps Pink Apple and Its Mutants Using Advanced Genetic and Genomic Tools</em>, builds the genomic resources needed to find those mutations and link them to fruit colour.</p>
+    <div class="exps" style="margin-top:28px">
+      <article class="exp">
+        <svg viewBox="0 0 300 92" aria-hidden="true" id="g1"></svg>
+        <div class="n">Experiment 1</div>
+        <h3>A haplotype-resolved genome for Cripps Pink</h3>
+        <p>A chromosome-level, haplotype-resolved assembly built from PacBio HiFi, Hi-C, Illumina and RNA-seq data, with gene and transposable-element annotation for both haplotypes.</p>
+        <ul><li>Hifiasm, Juicebox, Merqury, BRAKER3</li><li>~65% of the genome is transposable elements</li></ul>
+      </article>
+      <article class="exp">
+        <svg viewBox="0 0 300 92" aria-hidden="true" id="g2"></svg>
+        <div class="n">Experiment 2</div>
+        <h3>Comparative genomics of colour mutants</h3>
+        <p>Whole-genome resequencing of five somatic colour mutants against the new reference, to find candidate SNPs, indels, structural variants and transposon insertions at pigmentation-associated loci.</p>
+        <ul><li>BWA-MEM2, GATK, DeepVariant, DELLY</li><li>TEBreak and RetroSeq for TE insertions</li></ul>
+      </article>
+      <article class="exp">
+        <svg viewBox="0 0 300 92" aria-hidden="true" id="g3"></svg>
+        <div class="n">Experiment 3</div>
+        <h3>Fruit development, multi-omics</h3>
+        <p>Transcriptome comparison of Cripps Pink and Yellow Cripps Pink across three fruit development stages, integrated with metabolome data and measured colour and anthocyanin.</p>
+        <ul><li>DESeq2 factorial model, Mfuzz, WGCNA</li><li>Flavonoid pathway genes as candidates</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band green">
+  <div class="wrap two">
+    <div>
+      <h2>Fruit quality and pigments</h2>
+      <p>Alongside the genomics, I measure what the mutations do to the fruit: size, weight, anthocyanin, chlorophyll and carotenoids across six Cripps Pink colour forms, with Bravo and Granny Smith as references, at three developmental stages.</p>
+      <p>Before apples, my work at BARI covered plant breeding and crop evaluation across a wide range of crops: phosphorus-deficiency tolerance in maize, genetic variability in eggplant, guava, mustard and proso millet, heterosis in bottle gourd, and agronomy of pulses, oilseeds and vegetables.</p>
+      <p>My wider research interests include plant breeding of oilseed and horticultural crops, hill agriculture, hydroponic screening of plants for salinity and low-phosphorus tolerance, and hybridization of bottle gourd and mango.</p>
+    </div>
+    <div>
+      <h3>Methods I use</h3>
+      <div class="chips">
+        <span>PacBio HiFi &amp; ONT</span><span>Hi-C scaffolding</span><span>Genome annotation</span><span>Variant &amp; SV calling</span><span>TE detection</span><span>RNA-seq</span><span>Metabolomics integration</span><span>qPCR</span><span>Pigment assays</span><span>R &amp; Python</span><span>SLURM / HPC</span><span>Fruit morphometrics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gallery" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Research in pictures</h2>
+    <p>Moments from the orchard, the lab and the field.</p>
+    <div class="gal" id="gal"></div>
+    <form class="admin" id="galForm" hidden>
+      <h3>Add a photo</h3>
+      <div class="fields">
+        <label>Photo<input type="file" id="phFile" accept="image/*" required></label>
+        <label>Caption<input type="text" id="phCap" required placeholder="e.g. Hi-C library preparation"></label>
+        <label>Detail line<input type="text" id="phSub" placeholder="e.g. UWA, March 2026"></label>
+      </div>
+      <button type="submit" class="go">Upload photo</button> <span class="msg" id="galMsg" role="status"></span>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="publications">
+  <div class="wrap">
+    <h2>Publications</h2>
+    <p>20 peer-reviewed articles in plant breeding, genetics and crop science, plus current manuscripts from my PhD. Citation metrics are on <a href="https://scholar.google.com/citations?user=3GdARIYycJYC&amp;hl=en">Google Scholar</a>.</p>
+    <h3 style="margin:28px 0 8px">Manuscripts</h3>
+    <ul class="pubs">
+      <li><span class="tag">In review</span><div><h3>A haplotype-resolved, chromosome-level genome assembly of the apple cultivar Cripps Pink</h3><p>Azam MG et al. · Data descriptor for <em>Scientific Data</em></p></div></li>
+      <li><span class="tag">In review</span><div><h3>Harnessing somatic mutations and expanding genetic diversity in apple breeding</h3><p>Azam MG et al. · Review, <em>Tree Genetics &amp; Genomes</em></p></div></li>
+      <li><span class="tag">In review</span><div><h3>Morphological, chemical and mineral evaluation of guava genotypes</h3><p>Azam MG et al. · <em>Genetic Resources</em></p></div></li>
+      <li><span class="tag g">In progress</span><div><h3>Comparative genomics of Cripps Pink somatic colour mutants</h3><p>PhD Experiment 2</p></div></li>
+      <li><span class="tag g">In progress</span><div><h3>Transcriptome and metabolome dynamics of fruit colour in Cripps Pink and Yellow Cripps Pink</h3><p>PhD Experiment 3</p></div></li>
+    </ul>
+    <ul class="pubs" id="mssx"></ul>
+    <p class="note">Titles of manuscripts not yet published are working titles.</p>
+    <h3 style="margin:36px 0 8px">Peer-reviewed articles</h3>
+    <ol class="art" id="arts"></ol>
+    <form class="admin" id="pubForm" hidden>
+      <h3>Add a publication</h3>
+      <div class="fields">
+        <label>Type<select id="pKind"><option value="article">Peer-reviewed article</option><option value="manuscript">Manuscript (not yet published)</option></select></label>
+        <label>Year<input type="number" id="pYear" min="1990" max="2100" value="2026" required></label>
+        <label>Status (manuscripts)<input type="text" id="pStatus" placeholder="Submitted, In review, Accepted…"></label>
+        <label class="wide">Authors<input type="text" id="pAuth" required placeholder="Azam MG, Mia S, Considine MJ, Siddique KHM"></label>
+        <label class="wide">Title<input type="text" id="pTitle" required></label>
+        <label>Journal, volume, pages<input type="text" id="pJour" required placeholder="Horticulture Research 13:123"></label>
+        <label>DOI or link<input type="text" id="pDoi" placeholder="10.1093/hr/uhae001"></label>
+      </div>
+      <button type="submit" class="go">Add publication</button> <span class="msg" id="pubMsg" role="status"></span>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="data" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Data and code</h2>
+    <p>Raw reads, assemblies and the analysis pipeline for the Cripps Pink genome are openly deposited.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Resource</th><th>Accession</th></tr></thead>
+        <tbody>
+          <tr><td>Primary assembly</td><td><code>JBZEHB000000000</code> · BioProject <a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1462982"><code>PRJNA1462982</code></a></td></tr>
+          <tr><td>Haplotype 1</td><td><code>JBZWBK000000000</code> · <a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1478761"><code>PRJNA1478761</code></a></td></tr>
+          <tr><td>Haplotype 2</td><td><code>JBZWBL000000000</code> · <a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1478765"><code>PRJNA1478765</code></a></td></tr>
+          <tr><td>BioSample</td><td><code>SAMN59152450</code></td></tr>
+          <tr><td>Sequencing reads (SRA)</td><td><code>SRR38666869</code> HiFi · <code>SRR38666867</code> Hi-C · <code>SRR38666868</code> Illumina · <code>SRR38666866</code> RNA-seq</td></tr>
+          <tr><td>Annotation and files</td><td><a href="https://doi.org/10.5281/zenodo.20689035">Zenodo 10.5281/zenodo.20689035</a></td></tr>
+          <tr><td>Pipeline scripts</td><td><a href="https://github.com/Sultan-Mia/Cripps-Pink-genome">github.com/Sultan-Mia/Cripps-Pink-genome</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="career">
+  <div class="wrap two">
+    <div>
+      <h2>Career</h2>
+      <ul class="timeline">
+        <li><div class="when">Feb 2024 – present</div><h3>PhD candidate, UWA Institute of Agriculture</h3><p>The University of Western Australia, Perth. On deputation from BARI.</p></li>
+        <li><div class="when">Aug 2013 – present</div><h3>Scientific Officer (Plant Breeding), Bangladesh Agricultural Research Institute</h3><p>Planning research programmes around farmers' needs, running breeding and evaluation trials, analysing data, and reporting and presenting results. Developed 25 research programmes (2015–2022) and executed 37 (2013–2023), mostly at the Chattogram research station.</p></li>
+        <li><div class="when">Oct 2013 – Sep 2016</div><h3>Investigator, Crop Intensification, CRP – Hill Agriculture Project</h3><p>Field experiments on farmers' fields and hill slopes in the Chittagong Hill Tracts; training programmes and field days for farmers on modern cultivation techniques.</p></li>
+      </ul>
+      <h3 style="margin-top:28px">Education</h3>
+      <ul class="timeline">
+        <li><div class="when">PhD, 2024 – present</div><h3>Plant genomics, The University of Western Australia</h3></li>
+        <li><div class="when">MS, 2018</div><h3>Genetics and Plant Breeding, Bangabandhu Sheikh Mujibur Rahman Agricultural University, Gazipur</h3><p>CGPA 3.99 / 4.00</p></li>
+        <li><div class="when">BSc Ag (Hons), 2011</div><h3>Sher-e-Bangla Agricultural University, Dhaka</h3><p>CGPA 3.88 / 4.00</p></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Supervisors</h2>
+      <div class="people">
+        <div><b>Hackett Prof. Kadambot H.M. Siddique</b><span>Principal supervisor, UWA</span></div>
+        <div><b>Assoc. Prof. Michael Considine</b><span>Co-supervisor, UWA</span></div>
+        <div><b>Dr Sultan Mia</b><span>Co-supervisor, DPIRD</span></div>
+      </div>
+      <h3 style="margin-top:32px">Service</h3>
+      <p>Peer reviewer for <em>Genetic Resources</em> (ECPGR).</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="awards">
+  <div class="wrap">
+    <h2>Awards and scholarships</h2>
+    <div class="two">
+      <div>
+      <ul class="timeline">
+        <li><div class="when">July 2024</div><h3>John Cripps Horticulture Scholarship</h3><p>Inaugural recipient. PhD scholarship funded by the Western Australian Government, worth up to A$150,000, supporting research on the genetics of Cripps Pink.</p></li>
+        <li><div class="when">October 2023</div><h3>Australian Government Research Training Program (RTP) Stipend Scholarship</h3><p>The University of Western Australia</p></li>
+        <li><div class="when">October 2019</div><h3>Dean's Award</h3></li>
+      </ul>
+      </div>
+      <div>
+        <h3>Professional membership</h3>
+        <p>Australasian Plant Breeding Association (APBA)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="media" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>In the media</h2>
+    <div class="two">
+      <div>
+      <figure class="media">
+        <img src="cripps-scholar.jpg" alt="Golam Azam with Alwyne Parker, Jack Parker, Rohan Prince and Minister Jackie Jarvis, holding apples beside a microscope" loading="lazy">
+        <figcaption>John Cripps' daughter Alwyne Parker (back left), her son DPIRD technical officer Jack Parker, DPIRD horticulture and irrigated agriculture Director Rohan Prince, with Agriculture and Food Minister Jackie Jarvis and inaugural John Cripps Scholarship recipient Golam Azam. Photo: DPIRD</figcaption>
+      </figure>
+      </div>
+      <div>
+      <div class="press">
+        <a href="https://www.uwa.edu.au/news/article/2024/june/inaugural-john-cripps-scholar-bites-into-big-apple-project"><span>The University of Western Australia · 25 June 2024</span><b>Inaugural John Cripps scholar bites into big apple project</b></a>
+        <a href="https://www.wa.gov.au/government/media-statements/Cook-Labor-Government/Horticulture-scholarship-to-unlock-Pink-Lady-mystery--20240621"><span>Government of Western Australia, media statement · 21 June 2024</span><b>Horticulture scholarship to unlock Pink Lady mystery</b></a>
+        <a href="https://www.dhakatribune.com/bangladesh/agriculture/200466/bari-sees-success-in-hydroponic-farming-in"><span>Dhaka Tribune · February 2020</span><b>BARI sees success in hydroponic farming in Chittagong</b><span style="margin-top:4px">Interviewed as Scientific Officer at BARI's Chattogram research station on growing vegetables and strawberries without soil.</span></a>
+        <a href="https://youtu.be/VFxPiIO0XSs"><span>National television, Bangladesh · Video</span><b>&#9654; TV feature on hydroponic culture at BARI</b><span style="margin-top:4px">Broadcast on hydroponic crop production; watch on YouTube.</span></a>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="training">
+  <div class="wrap">
+    <h2>Training and professional development</h2>
+    <div class="trn2">
+      <div>
+        <h3>During my PhD</h3>
+        <ul class="trn">
+          <li><b>Nanopore sequencing workshop (3 days)</b><span>Curtin University, Perth · 17–19 November 2026</span></li>
+          <li><b>From Notes to Draft: Academic Writing (full-day workshop)</b><span>Graduate Research School, UWA · September 2026</span></li>
+          <li><b>Foundations of Quantitative Breeding (13 modules, ~30 hours)</b><span>ARC Training Centre in Predictive Breeding, The University of Queensland · June 2026</span></li>
+          <li><b>Staying on Track: Productivity Skills for Researchers</b><span>Graduate Research School, UWA · May 2026</span></li>
+          <li><b>Putting It All Together: Preparing Your Full Thesis Draft</b><span>Graduate Research School, UWA · May 2026</span></li>
+          <li><b>Presenting with Confidence: Essential Conference Skills</b><span>Graduate Research School, UWA · April 2026</span></li>
+          <li><b>Publishing Your Research: Writing and Submission Essentials</b><span>Graduate Research School, UWA · April 2026</span></li>
+          <li><b>AI for Researchers: Unlocking New Potentials and Avoiding Pitfalls (workshop)</b><span>HDR Festival, UWA · November 2025</span></li>
+          <li><b>Online Connect: Research Images</b><span>Graduate Research School, UWA · May 2025</span></li>
+          <li><b>Academic Writing Efficiency</b><span>Graduate Research School, UWA · March 2025</span></li>
+          <li><b>Reading and Notetaking</b><span>Graduate Research School, UWA · March 2025</span></li>
+          <li><b>Critical Reading and Writing</b><span>Sage Campus · September 2024</span></li>
+          <li><b>Publishing a Journal Paper (workshop)</b><span>Graduate Research School, UWA · September 2024</span></li>
+          <li><b>Choosing a Journal</b><span>Sage Campus · August 2024</span></li>
+          <li><b>Research Proposal Workshop</b><span>Graduate Research School, UWA · May 2024</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>At BARI</h3>
+        <ul class="trn">
+          <li><b>Hydroponic techniques for young researchers</b><span>Shimane University, Japan · 2022</span></li>
+          <li><b>Scientific report writing and presentation</b><span>BARI · 2021</span></li>
+          <li><b>Open-source software R for scientists</b><span>BARI · 2018</span></li>
+          <li><b>Molecular breeding of maize</b><span>Plant Breeding Division, BARI · 2018</span></li>
+          <li><b>Introduction to bioinformatics methods</b><span>University of Development Alternative · 2017</span></li>
+          <li><b>Modern crop production technologies for hilly areas</b><span>RARS, BARI · 2014</span></li>
+          <li><b>Groundnut variety development, seed production and post-harvest technology</b><span>Oilseed Research Centre, BARI · 2014</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap grid">
+    <div>
+      <h2>Get in touch</h2>
+      <p>I welcome conversations about apple and fruit-tree genomics, somatic mutation, genome assembly and collaboration between Australian and Bangladeshi horticultural research.</p>
+      <p>UWA Institute of Agriculture, The University of Western Australia, Perth, WA.</p>
+    </div>
+    <div class="prof">
+      <a href="mailto:md.azam@research.uwa.edu.au">UWA email <span>md.azam@research.uwa.edu.au</span></a>
+      <a href="mailto:kbdrashedbari@gmail.com">Personal email <span>kbdrashedbari@gmail.com</span></a>
+      <a href="mailto:kbdrashed@bari.gov.bd">BARI email <span>kbdrashed@bari.gov.bd</span></a>
+      <a href="https://scholar.google.com/citations?user=3GdARIYycJYC&amp;hl=en">Google Scholar <span>Publications &amp; citations</span></a>
+      <a href="https://orcid.org/0000-0002-0183-650X">ORCID <span>0000-0002-0183-650X</span></a>
+      <a href="https://www.researchgate.net/profile/Md-Azam-4">ResearchGate <span>Md-Azam-4</span></a>
+      <a href="https://www.linkedin.com/in/md-golam-azam-496b5a158/">LinkedIn <span>md-golam-azam</span></a>
+      <a href="https://github.com/MGARashed">GitHub <span>MGARashed</span></a>
+    </div>
+  </div>
+  <div class="wrap"><small>© 2026 Md Golam Azam</small></div>
+</footer>
+
+<script>
+{
+  const NS='http://www.w3.org/2000/svg';
+  // apple fruit colours: Yellow CP to deep red sports
+  const fruit=[
+    {c1:'#f4d65a',c2:'#d9a92b',blush:0,  code:'YCP'},
+    {c1:'#f39a7d',c2:'#d9435f',blush:.55,code:'CP'},
+    {c1:'#ef7d6b',c2:'#c7314f',blush:.7, code:'BB'},
+    {c1:'#e55a63',c2:'#a91d3c',blush:.8, code:'RG'},
+    {c1:'#d63a52',c2:'#8c1230',blush:.9, code:'RP'},
+    {c1:'#c42a46',c2:'#6d0b25',blush:1,  code:'LR'}
+  ];
+  const chromLen=[32,38,37,33,47,37,36,32,37,41,42,33,44,36,55,41,37]; // approx Mb, Malus
+  const s=document.getElementById('plate');
+  function apple(x,y,r,f,i){
+    const id='ag'+i;
+    return `<g transform="translate(${x} ${y})">
+      <ellipse cx="0" cy="${r*0.98}" rx="${r*0.9}" ry="${r*0.14}" fill="#000" opacity=".28"/>
+      <defs><radialGradient id="${id}" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="${f.c1}"/><stop offset="1" stop-color="${f.c2}"/></radialGradient></defs>
+      <path d="M0 ${-r*0.62} C ${r*0.35} ${-r*0.95}, ${r*1.12} ${-r*0.8}, ${r*1.02} ${-r*0.05} C ${r*0.98} ${r*0.62}, ${r*0.45} ${r*0.98}, 0 ${r*0.86} C ${-r*0.45} ${r*0.98}, ${-r*0.98} ${r*0.62}, ${-r*1.02} ${-r*0.05} C ${-r*1.12} ${-r*0.8}, ${-r*0.35} ${-r*0.95}, 0 ${-r*0.62} Z" fill="url(#${id})"/>
+      ${f.blush?`<path d="M${r*0.2} ${-r*0.55} C ${r*0.7} ${-r*0.7}, ${r*0.95} ${-r*0.2}, ${r*0.85} ${r*0.35}" stroke="#5a0a1e" stroke-opacity="${f.blush*0.35}" stroke-width="${r*0.06}" fill="none" stroke-linecap="round"/>`:''}
+      <ellipse cx="${-r*0.42}" cy="${-r*0.28}" rx="${r*0.16}" ry="${r*0.28}" fill="#fff" opacity=".35" transform="rotate(20 ${-r*0.42} ${-r*0.28})"/>
+      <path d="M0 ${-r*0.6} q ${r*0.05} ${-r*0.35} ${r*0.16} ${-r*0.48}" stroke="#4a2f1c" stroke-width="${Math.max(2,r*0.07)}" fill="none" stroke-linecap="round"/>
+      <g class="sway" style="transform-origin:${r*0.12}px ${-r*0.95}px;animation:sway ${5+i*0.7}s ease-in-out infinite"><path d="M${r*0.12} ${-r*0.95} c ${r*0.25} ${-r*0.28}, ${r*0.62} ${-r*0.25}, ${r*0.72} ${-r*0.08} c ${-r*0.25} ${r*0.18}, ${-r*0.55} ${r*0.2}, ${-r*0.72} ${r*0.08} Z" fill="#3f8f4f"/><path d="M${r*0.12} ${-r*0.95} l ${r*0.6} ${-r*0.05}" stroke="#2a6a37" stroke-width="1.5"/></g>
+      <text x="0" y="${r*1.38}" text-anchor="middle" font-size="14" font-weight="600" fill="#f1e6c4" font-family="Inter,sans-serif">${f.code}</text>
+    </g>`;
+  }
+  const draw=()=>{
+    const W=s.clientWidth,H=s.clientHeight;
+    if(!W||!H)return;
+    const ideoH=Math.min(H*0.34,110), base=H-6, maxL=Math.max(...chromLen);
+    const gap=W/chromLen.length, bw=Math.min(22,gap*0.5);
+    let out='';
+    chromLen.forEach((L,i)=>{
+      const h=ideoH*L/maxL, x=gap*i+gap/2-bw/2, y=base-h;
+      out+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="${bw/2}" fill="#ffffff" fill-opacity=".14" stroke="#ffffff" stroke-opacity=".35"/>`;
+      // centromere pinch + bands
+      out+=`<rect x="${x-1}" y="${y+h*0.42}" width="${bw+2}" height="3" fill="#2b2b2b"/>`;
+      for(let b=0;b<4;b++){const by=y+h*(0.12+b*0.22);out+=`<rect x="${x+2}" y="${by}" width="${bw-4}" height="${Math.max(2,h*0.05)}" rx="1" fill="#f3c13a" fill-opacity="${0.25+((i*7+b*3)%5)/10}"/>`;}
+      if(W>=520||i%2===0)out+=`<text x="${x+bw/2}" y="${y-6}" text-anchor="middle" font-size="12" fill="#e9d9a6" font-family="Inter,sans-serif">${i+1}</text>`;
+    });
+    const n=fruit.length, avail=H-ideoH-40;
+    const r=Math.max(18,Math.min(W/(n*2.7),avail*0.42,70));
+    const cy=Math.max(r*1.1,(H-ideoH-28)/2+6);
+    fruit.forEach((f,i)=>{out+=apple(W*(i+0.5)/n,cy,r,f,i);});
+    s.innerHTML=out;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(s);
+
+  const arts=[
+    [2023,'Uddin MS, Akter F, <b>Azam MG</b>, Bagum SA, Hossain N, Billah M, Biswas PL, Hasibuzzaman ASM, Khaldun ABM, Alsuhaibani AM, et al.','Evaluation of inbred maize (Zea mays L.) for tolerance to low phosphorus at the seedling stage','Plants 12(13):2520'],
+    [2022,'<b>Azam MG</b>, Sarker U, Uddin MS','Screening maize (Zea mays L.) genotypes for phosphorus deficiency at the seedling stage','Turkish Journal of Agriculture and Forestry 46(6):802–821'],
+    [2022,'Faysal AS, Ali L, <b>Azam MG</b>, Sarker U, Ercisli S, Golokhvast KS, Marc RA','Genetic variability, character association, and path coefficient analysis in transplant Aman rice genotypes','Plants 11(21):2952'],
+    [2021,'Rashid ASM, <b>Azam MG</b>, Chowdhury SMK','Influence of day-length enhancement through night-breaking by artificial lighting on off-season dragon fruit production','Asian Journal of Advances in Agricultural Research 17(2):1–10'],
+    [2021,'Uddin MS, <b>Azam MG</b>, Billah M, Bagum SA, Biswas PL, Khaldun ABM, Hossain N, Gaber A, Althobaiti YS, Abdelhadi AA, Hossain A','High-throughput root network system analysis for low phosphorus tolerance in maize at seedling stage','Agronomy 11:2230'],
+    [2021,'Uddin MS, Billah MS, Afroz R, Rahman S, Jahan N, Hossain MG, Bagum SA, Uddin MS, Khaldun ABM, <b>Azam MG</b>, Hossain N, Akanda MAL, Alhomrani M, Gaber A, Hossain A','Evaluation of 130 eggplant (Solanum melongena L.) genotypes for future breeding program based on qualitative and quantitative traits, and various genetic parameters','Horticulturae 7(10):376'],
+    [2021,'Masud MAT, <b>Azam MG</b>, Hasan MZ, Rashid ASM, Bagum SA, Uddin MS','Heterosis and combining ability for yield and yield contributing characters in bottle gourd','Journal of Global Agriculture and Ecology 11(4):13–20'],
+    [2020,'<b>Azam MG</b>, Uddin MS, Chowdhury SMKH, Rashid ASMH, Barua H, Chhanda RA, et al.','Variability studies of guava (Psidium guajava L.) genotypes for growth, yield and quality attributes in Chattogram region of Bangladesh','Journal of Agricultural Science & Engineering Innovation 1:3–9'],
+    [2020,'<b>Azam MG</b>, Rashid ASMH, Chowdhury SMKH, Husnain MS, Uddin MJ','Effect of spacing and curd management on quality seed production and profitability of broccoli var. BARI Broccoli','Journal of Agricultural Science & Engineering Innovation 1:28–32'],
+    [2020,'<b>Azam MG</b>, Chowdhury SMKH, Hoque MMU, Hasan MZ, Jarin NJ','Phenotyping of mustard (Brassica juncea) under the agro-ecological condition of Chattogram region','Asian Journal of Crop, Soil Science and Plant Nutrition 3:94–101 · <a href="https://doi.org/10.18801/ajcsp.030120.13">doi</a>'],
+    [2020,'Rahman MM, Raziuddin, Islam MR, <b>Azam MG</b>, Zakaria M, Hasna S, Sharmila DS','Effect of spacing on seed yield and quality of pea varieties','International Journal of Agricultural Innovations and Research 9:12–21'],
+    [2020,'Uddin MS, <b>Azam MG</b>, Bagum SA, Hakim MA','Genetic diversity analysis of proso millet (Panicum miliaceum L.) in relation to phenotypic characters','Journal of Agricultural Science & Engineering Innovation 1:18–22'],
+    [2020,'Uddin MR, Faruq MO, <b>Azam MG</b>','Assessing the effect of weed management practices on yield of maize in Chittagong Hill Tracts of Bangladesh','Journal of Agricultural Science & Engineering Innovation 1:32–37'],
+    [2018,'<b>Azam MG</b>, Akter R, Rahman MS, Mahmud S, Alam MR, Faruq MO, et al.','Optimization of sowing time of BARI Sarisha 14 & BARI Sarisha 15 in Chittagong region','Journal of Bioscience and Agriculture Research 17:1431–1435'],
+    [2018,'Aktar S, Hossain N, <b>Azam MG</b>, Billah M, Biswas PL, Latif MA, et al.','Phenotyping of hybrid maize (Zea mays L.) at seedling stage under drought condition','American Journal of Plant Sciences 9:2154'],
+    [2018,'Hossain S, Salim M, <b>Azam MG</b>, Noman S','Variability, correlation and path analysis in drought tolerant rice (Oryza sativa L.)','Journal of Bioscience and Agriculture Research 18:1521–1530'],
+    [2018,'Farhad ISM, Jahan E, Rahman MA, <b>Azam MG</b>, Mujahidi TA','Performance of mixed cropping of lentil with cowpea under variable seeding ratios','Bangladesh Agronomy Journal 21:125–129'],
+    [2017,'Farhad I, Rahman M, Jahan E, <b>Azam MG</b>, Khan N','Integrated nutrient management on soybean in a coastal charland of Bangladesh','Bangladesh Agronomy Journal 20:77–83 · <a href="https://doi.org/10.3329/baj.v20i1.34886">doi</a>'],
+    [2016,'Ghosha S, Khana MH, Sahaa KC, <b>Azam MG</b>, Pramanik MHR','Performance of eight tomato mutants in winter season','Journal of Bioscience and Agriculture Research 9:782–791'],
+    [2014,'Rahman MS, Khatun M, Rahman MA, <b>Azam MG</b>, Sultana S','Assessing the impact of credit on rice production and food security on farm households in Bangladesh','International Journal of Innovative Research & Development 3:300–308']
+  ];
+  const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const doiLink=d=>{d=String(d||'').trim();if(!d)return '';if(/^10\.\S+$/.test(d))return ` · <a href="https://doi.org/${esc(encodeURI(d))}">doi</a>`;if(/^https:\/\//.test(d))return ` · <a href="${esc(d)}">link</a>`;return '';};
+  const authHtml=a=>esc(a).replace(/Azam MG/g,'<b>Azam MG</b>');
+  let isOwner=false,db=null,assets=null,dbPubs=[],dbPhotos=[];
+
+  // Built-in photos (seen by every visitor); photos added through the form follow them
+  const photos=[
+    {src:'photo1.jpg',cap:'Yellow-fruited apples in the netted orchard',sub:'Orchard fieldwork, Western Australia'},
+    {src:'photo3.jpg',cap:'Red-fruited apples near harvest',sub:'Orchard fieldwork, Western Australia'},
+    {src:'photo6.jpg',cap:'Hand-crossing apple blossoms at full bloom',sub:'Controlled pollination in the orchard'},
+    {src:'photo4.jpg',cap:'Preparing samples at the bench',sub:'Laboratory work'},
+    {src:'photo5.jpg',cap:'Extraction in the fume hood',sub:'Laboratory work'},
+    {src:'photo2.jpg',cap:'With my supervisor, Dr Sultan Mia',sub:'Orchard fieldwork, Western Australia'},
+    {src:'photo7.jpg',cap:'Leaf collection from glasshouse seedlings',sub:'Sampling for marker-assisted selection'}
+  ];
+  const renderGal=()=>{
+    const el=document.getElementById('gal');
+    el.innerHTML=photos.map(p=>`<figure><div class="ph"><img src="${p.src}" alt="${p.cap}" loading="lazy"></div><figcaption>${p.cap}<span>${p.sub}</span></figcaption></figure>`).join('')
+      +dbPhotos.map(p=>`<figure><div class="ph"><img src="/_blob/${esc(encodeURIComponent(p.assetId))}" alt="${esc(p.cap)}" loading="lazy"></div><figcaption>${esc(p.cap)}<span>${esc(p.sub)}</span>${isOwner?`<button type="button" class="del" data-ph="${esc(p.id)}">Remove</button>`:''}</figcaption></figure>`).join('');
+  };
+  const staticArts=arts.map(([y,a,t,j])=>({y,html:`<span class="t">${t}</span><span class="a">${a}.</span> <span class="j">${j}</span>`}));
+  const renderArts=()=>{
+    const extra=dbPubs.filter(p=>p.kind!=='manuscript').map(p=>({y:Number(p.year)||0,html:`<span class="t">${esc(p.title)}</span><span class="a">${authHtml(p.authors)}.</span> <span class="j">${esc(p.journal)}</span>${doiLink(p.doi)}${isOwner?`<br><button type="button" class="del" data-pub="${esc(p.id)}">Remove</button>`:''}`}));
+    const all=[...extra.sort((a,b)=>b.y-a.y),...staticArts].sort((a,b)=>b.y-a.y);
+    let prev=0;
+    document.getElementById('arts').innerHTML=all.map(r=>{const show=r.y!==prev;prev=r.y;return `<li><span class="yr">${show?r.y:''}</span><div>${r.html}</div></li>`;}).join('');
+    document.getElementById('mssx').innerHTML=dbPubs.filter(p=>p.kind==='manuscript').map(p=>`<li><span class="tag">${esc(p.status||'Manuscript')}</span><div><h3>${esc(p.title)}</h3><p>${authHtml(p.authors)} · <em>${esc(p.journal)}</em>${doiLink(p.doi)}</p>${isOwner?`<button type="button" class="del" data-pub="${esc(p.id)}">Remove</button>`:''}</div></li>`).join('');
+  };
+  renderGal();renderArts();
+
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest('button.del');if(!b||!db||!isOwner)return;
+    b.disabled=true;
+    try{
+      if(b.dataset.pub)await db.collection('pubs').doc(b.dataset.pub).delete();
+      if(b.dataset.ph){
+        const p=dbPhotos.find(x=>x.id===b.dataset.ph);
+        await db.collection('photos').doc(b.dataset.ph).delete();
+        if(p&&assets){try{await assets.delete(p.assetId);}catch(_){}}
+      }
+    }catch(err){b.disabled=false;b.textContent='Could not remove';}
+  });
+
+  document.getElementById('pubForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const msg=document.getElementById('pubMsg'),btn=e.target.querySelector('.go');
+    const v=id=>document.getElementById(id).value.trim();
+    const rec={kind:v('pKind'),year:Number(v('pYear'))||new Date().getFullYear(),status:v('pStatus'),authors:v('pAuth'),title:v('pTitle'),journal:v('pJour'),doi:v('pDoi'),added:new Date().toISOString()};
+    btn.disabled=true;msg.textContent='Saving…';
+    try{await db.collection('pubs').add(rec);e.target.reset();document.getElementById('pYear').value=new Date().getFullYear();msg.textContent='Added.';}
+    catch(err){msg.textContent=err&&err.code==='quota_exceeded'?'Storage is full.':'Could not save. Please try again.';}
+    btn.disabled=false;
+  });
+
+  document.getElementById('galForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const msg=document.getElementById('galMsg'),btn=e.target.querySelector('.go');
+    const f=document.getElementById('phFile').files[0];
+    if(!f){msg.textContent='Choose a photo first.';return;}
+    if(!assets){msg.textContent='Uploading is not available in this view.';return;}
+    btn.disabled=true;msg.textContent='Uploading…';
+    try{
+      const up=await assets.upload(f);
+      await db.collection('photos').add({assetId:up.id,cap:document.getElementById('phCap').value.trim(),sub:document.getElementById('phSub').value.trim(),added:new Date().toISOString()});
+      e.target.reset();msg.textContent='Photo added.';
+    }catch(err){msg.textContent='Upload failed. Photos must be under 20 MB.';}
+    btn.disabled=false;
+  });
+
+  (async()=>{
+    if(!window.claude||!window.claude.use)return;
+    try{
+      const user=await window.claude.use('user');
+      isOwner=(await user?.isOwner())??false;
+      db=await window.claude.use('db');
+      if(isOwner)assets=await window.claude.use('assets');
+    }catch(_){return;}
+    if(isOwner&&db){document.getElementById('pubForm').hidden=false;document.getElementById('galForm').hidden=false;renderGal();renderArts();}
+    if(!db)return;
+    db.collection('pubs').onSnapshot(s=>{dbPubs=s.docs.map(d=>({id:d.id,...d.data()}));renderArts();},()=>{});
+    db.collection('photos').orderBy('added','asc').onSnapshot(s=>{dbPhotos=s.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.assetId);renderGal();},()=>{});
+  })();
+
+  // experiment icons
+  const g1=document.getElementById('g1'),g2=document.getElementById('g2'),g3=document.getElementById('g3');
+  let a='';
+  [0,1].forEach(k=>{const y=26+k*34;a+=`<rect x="10" y="${y}" width="280" height="16" rx="8" fill="var(--line)"/>`;
+    let seed=7+k*13;for(let i=0;i<18;i++){seed=seed*16807%2147483647;const w=6+seed%18;const x=14+i*15.4;a+=`<rect x="${x}" y="${y+3}" width="${Math.min(w,13)}" height="10" rx="2" fill="${k?'var(--red)':'var(--leaf)'}" opacity="${.35+(seed%60)/100}"/>`;}});
+  a+=`<path d="M150 42 v18" stroke="var(--soft)" stroke-dasharray="3 3"/>`;
+  g1.innerHTML=a;
+  let b=`<rect x="10" y="40" width="280" height="12" rx="6" fill="var(--line)"/>`;
+  [40,95,150,205,262].forEach((x,i)=>{const cols=['#f3c13a','#ef7d6b','#e55a63','#d63a52','#c42a46'];b+=`<path d="M${x} 40 v-18" stroke="${cols[i]}" stroke-width="3"/><circle cx="${x}" cy="18" r="7" fill="${cols[i]}"/>`;});
+  b+=`<path d="M120 52 l10 18 l10 -18" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/><rect x="200" y="56" width="40" height="10" rx="3" fill="var(--leaf)"/>`;
+  g2.innerHTML=b;
+  const st=[[20,70],[90,58],[160,40],[230,18],[285,10]], st2=[[20,72],[90,70],[160,66],[230,62],[285,60]];
+  const line=p=>p.map((q,i)=>(i?'L':'M')+q[0]+' '+q[1]).join(' ');
+  let c=`<path d="M10 82 H290" stroke="var(--line)" stroke-width="2"/>`;
+  c+=`<path d="${line(st2)}" fill="none" stroke="#e0b53a" stroke-width="3"/><path d="${line(st)}" fill="none" stroke="var(--red)" stroke-width="4"/>`;
+  [20,160,285].forEach(x=>{c+=`<circle cx="${x}" cy="${st.find(q=>q[0]===x)[1]}" r="6" fill="var(--red)"/>`;});
+  g3.innerHTML=c;
+}
+</script>
+</body>
+</html>
