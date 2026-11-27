@@ -38,7 +38,7 @@ h3{font-size:24px;margin-bottom:8px}
 p{margin:0 0 14px;max-width:68ch}
 .band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{position:relative;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
 nav b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:20px;margin-right:auto}
 nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 0}
@@ -54,11 +54,16 @@ nav a:hover{color:var(--red)}
 .who{display:flex;gap:24px;align-items:center}
 .avatar{width:clamp(96px,12vw,150px);height:clamp(96px,12vw,150px);border-radius:50%;object-fit:cover;border:4px solid var(--sun);flex:none}
 @media(max-width:600px){.who{flex-direction:column;align-items:flex-start;gap:16px}}
+.facthead{margin-top:clamp(32px,4vw,48px);margin-bottom:14px}
+.facthead h3{margin-bottom:6px}
+.facthead p{color:var(--soft);margin:0}
+@media(min-width:900px){nav{position:sticky}}
+@media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:last-child:nth-child(odd){grid-column:1/-1}}
 .plate{position:relative;height:clamp(260px,34vw,400px);margin-top:28px}
 .plate svg{position:absolute;inset:0;width:100%;height:100%}
 .cap{font-size:13px;color:#e9d9a6;padding:10px 0 18px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:2px;background:var(--line);border-block:1px solid var(--line)}
-.facts div{background:var(--bg);padding:22px max(2vw,16px)}
+.facts{border-radius:14px;overflow:hidden;border:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:2px;background:var(--line);border-block:1px solid var(--line)}
+.facts div{background:var(--panel);padding:22px max(2vw,16px)}
 .facts strong{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);color:var(--red);line-height:1.1;white-space:nowrap}
 .facts span{font-size:14px;color:var(--soft)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
@@ -202,14 +207,6 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
   </div>
 </header>
 
-<section class="facts" aria-label="Cripps Pink genome at a glance">
-  <div><strong>657.5 Mb</strong><span>primary assembly, Cripps Pink</span></div>
-  <div><strong>17</strong><span>chromosome-scale pseudomolecules per haplotype</span></div>
-  <div><strong>~38 Mb</strong><span>scaffold N50</span></div>
-  <div><strong>98.5%</strong><span>genome BUSCO completeness</span></div>
-  <div><strong>QV ~58</strong><span>Merqury consensus quality</span></div>
-</section>
-
 <section class="band" id="research">
   <div class="wrap">
     <h2>Research</h2>
@@ -237,6 +234,17 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
         <ul><li>DESeq2 factorial model, Mfuzz, WGCNA</li><li>Flavonoid pathway genes as candidates</li></ul>
       </article>
     </div>
+    <div class="facthead">
+      <h3>Experiment 1: the Cripps Pink genome at a glance</h3>
+      <p>Key figures from the haplotype-resolved, chromosome-level genome assembly I built for Cripps Pink.</p>
+    </div>
+    <div class="facts" aria-label="Cripps Pink genome at a glance">
+  <div><strong>657.5 Mb</strong><span>primary assembly, Cripps Pink</span></div>
+  <div><strong>17</strong><span>chromosome-scale pseudomolecules per haplotype</span></div>
+  <div><strong>~38 Mb</strong><span>scaffold N50</span></div>
+  <div><strong>98.5%</strong><span>genome BUSCO completeness</span></div>
+  <div><strong>QV ~58</strong><span>Merqury consensus quality</span></div>
+</div>
   </div>
 </section>
 
