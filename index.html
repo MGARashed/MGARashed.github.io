@@ -36,7 +36,7 @@ h1{font-size:clamp(40px,6vw,64px)}
 h2{font-size:clamp(30px,4vw,42px);margin-bottom:18px}
 h3{font-size:24px;margin-bottom:8px}
 p{margin:0 0 14px;max-width:68ch}
-.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(28px,4vw,52px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 nav{position:relative;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
@@ -60,6 +60,22 @@ nav a:hover{color:var(--red)}
 .facthead p{color:var(--soft);margin:0}
 @media(min-width:900px){nav{position:sticky}}
 @media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:last-child:nth-child(odd){grid-column:1/-1}}
+.subr{margin-top:clamp(32px,4vw,48px)}
+.subr h3{margin:0 0 8px}
+.subr p+h3,.chips2+h3{margin-top:24px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chips2 span{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--sun);border-radius:6px;padding:6px 12px;font-size:14px}
+.chips2.m span{border-left-color:var(--leaf)}
+.bari{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.bari div{border-top:3px solid var(--leaf);padding-top:10px}
+.bari h4{margin:0 0 6px;font-size:16px}
+.bari p{font-size:15px;margin:0}
+@media(max-width:700px){.bari{grid-template-columns:minmax(0,1fr)}}
+#research{padding-bottom:clamp(24px,3vw,40px)}
+#publications{border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}
+#career{padding-bottom:clamp(24px,3vw,40px)}
+#awards{border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}
+.timeline li:last-child{padding-bottom:0}
 .plate{position:relative;height:clamp(260px,34vw,400px);margin-top:28px}
 .plate svg{position:absolute;inset:0;width:100%;height:100%}
 .cap{font-size:13px;color:#e9d9a6;padding:10px 0 18px}
@@ -68,7 +84,7 @@ nav a:hover{color:var(--red)}
 .facts strong{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);color:var(--red);line-height:1.1;white-space:nowrap}
 .facts span{font-size:14px;color:var(--soft)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
-.exps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.exps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .exp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column}
 .exp svg{width:100%;height:92px;margin-bottom:14px}
 .exp .n{font-size:14px;color:var(--leaf);font-weight:600;margin-bottom:4px}
@@ -191,7 +207,7 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
         </div>
       </div>
       <div>
-        <p>PhD candidate at the UWA Institute of Agriculture, The University of Western Australia, and Scientific Officer at the Bangladesh Agricultural Research Institute (BARI). I use long-read genome assembly, resequencing and multi-omics to understand how somatic mutations change fruit colour in the apple cultivar Cripps Pink.</p>
+        <p>PhD candidate at the UWA Institute of Agriculture, The University of Western Australia, and Scientific Officer in the Plant Breeding Division of the Bangladesh Agricultural Research Institute (BARI), currently on study leave. I use long-read genome assembly, resequencing and multi-omics to understand how somatic mutations change fruit colour in the apple cultivar Cripps Pink.</p>
         <div class="links">
           <a class="btn" href="mailto:md.azam@research.uwa.edu.au">Email me</a>
           <a class="btn ghost" href="https://scholar.google.com/citations?user=3GdARIYycJYC&amp;hl=en">Google Scholar</a>
@@ -209,6 +225,7 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
   <div class="wrap">
     <h2>Research</h2>
     <p>Many of the world's apple cultivars began as bud sports: a branch that carries a somatic mutation and bears fruit that looks different from the rest of the tree. My PhD, <em>Characterising Cripps Pink Apple and Its Mutants Using Advanced Genetic and Genomic Tools</em>, builds the genomic resources needed to find those mutations and link them to fruit colour.</p>
+    <p>I aim to identify genetic and potential epigenetic variations behind important fruit traits, particularly skin colour, through comparative genomics and transcriptomics, and to translate these discoveries into practical molecular markers that support marker-assisted selection and accelerate apple breeding.</p>
     <div class="exps" style="margin-top:28px">
       <article class="exp">
         <svg viewBox="0 0 300 92" aria-hidden="true" id="g1"></svg>
@@ -231,6 +248,13 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
         <p>Transcriptome comparison of Cripps Pink and Yellow Cripps Pink across three fruit development stages, integrated with metabolome data and measured colour and anthocyanin.</p>
         <ul><li>DESeq2 factorial model, Mfuzz, WGCNA</li><li>Flavonoid pathway genes as candidates</li></ul>
       </article>
+      <article class="exp">
+        <svg viewBox="0 0 300 92" aria-hidden="true" id="g4"></svg>
+        <div class="n">Fruit phenotyping</div>
+        <h3>Fruit quality and pigments</h3>
+        <p>Measuring what the mutations do to the fruit: size, weight, anthocyanin, chlorophyll and carotenoids across six Cripps Pink colour forms, with Bravo and Granny Smith as references, at three developmental stages.</p>
+        <ul><li>Fruit morphometrics and pigment assays</li><li>Two-way ANOVA across genotypes and stages</li></ul>
+      </article>
     </div>
     <div class="facthead">
       <h3>The Cripps Pink genome at a glance</h3>
@@ -243,21 +267,20 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
   <div><strong>98.5%</strong><span>genome BUSCO completeness</span></div>
   <div><strong>QV ~58</strong><span>Merqury consensus quality</span></div>
 </div>
-  </div>
-</section>
-
-<section class="band green">
-  <div class="wrap two">
-    <div>
-      <h2>Fruit quality and pigments</h2>
-      <p>Alongside the genomics, I measure what the mutations do to the fruit: size, weight, anthocyanin, chlorophyll and carotenoids across six Cripps Pink colour forms, with Bravo and Granny Smith as references, at three developmental stages.</p>
-      <p>Before apples, my work at BARI covered plant breeding and crop evaluation across a wide range of crops: phosphorus-deficiency tolerance in maize, genetic variability in eggplant, guava, mustard and proso millet, heterosis in bottle gourd, and agronomy of pulses, oilseeds and vegetables.</p>
-      <p>My wider research interests include plant breeding of oilseed and horticultural crops, hill agriculture, hydroponic screening of plants for salinity and low-phosphorus tolerance, and hybridization of bottle gourd and mango.</p>
-    </div>
-    <div>
+    <div class="subr">
       <h3>Methods I use</h3>
-      <div class="chips">
-        <span>PacBio HiFi &amp; ONT</span><span>Hi-C scaffolding</span><span>Genome annotation</span><span>Variant &amp; SV calling</span><span>TE detection</span><span>RNA-seq</span><span>Metabolomics integration</span><span>qPCR</span><span>Pigment assays</span><span>R &amp; Python</span><span>SLURM / HPC</span><span>Fruit morphometrics</span>
+      <div class="chips2 m">
+        <span>PacBio HiFi and ONT</span><span>Hi-C scaffolding</span><span>Genome annotation</span><span>Variant and SV calling</span><span>TE detection</span><span>RNA-seq</span><span>Metabolomics integration</span><span>qPCR</span><span>Pigment assays</span><span>R and Python</span><span>SLURM / HPC</span><span>Fruit morphometrics</span>
+      </div>
+    </div>
+    <div class="subr">
+      <h3>Earlier research at BARI (2013 – present)</h3>
+      <p>Before my PhD, I spent more than ten years as a plant breeder at BARI, mostly at the Chattogram research station, developing 25 and running 37 research programmes on field crops, fruit and vegetables.</p>
+      <div class="bari">
+        <div><h4>Breeding and stress tolerance</h4><p>Screening maize inbreds and hybrids for low-phosphorus and drought tolerance, including high-throughput root phenotyping; hydroponic screening for salinity and low-phosphorus tolerance; genetic variability and path analysis in rice; heterosis and combining ability in bottle gourd.</p></div>
+        <div><h4>Fruit germplasm and improvement</h4><p>Collecting and evaluating germplasm of guava, pummelo, star gooseberry, aonla, jackfruit, variegated sweet orange, exotic date palm and bilimbi; mango hybridisation; off-season dragon fruit production through night-break lighting.</p></div>
+        <div><h4>Vegetables, oilseeds and pulses</h4><p>Evaluating 130 eggplant genotypes; seed production in broccoli; sowing time of mustard varieties and phenotyping of <em>Brassica juncea</em>; spacing in pea and hyacinth bean; lentil–cowpea mixed cropping; proso millet diversity.</p></div>
+        <div><h4>Hydroponics and hill agriculture</h4><p>Growing safe vegetables and strawberries in soil-free hydroponic culture, featured in national media; crop intensification, weed management and modern cultivation training for farmers in the Chittagong Hill Tracts.</p></div>
       </div>
     </div>
   </div>
@@ -447,7 +470,7 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
   <div class="wrap grid">
     <div>
       <h2>Get in touch</h2>
-      <p>I welcome conversations about apple and fruit-tree genomics, somatic mutation, genome assembly and collaboration between Australian and Bangladeshi horticultural research.</p>
+      <p>I welcome opportunities for international research collaboration, scientific networking and knowledge exchange, especially in apple and fruit-tree genomics, plant breeding and sustainable agriculture.</p>
       <p>UWA Institute of Agriculture, The University of Western Australia, Perth, WA.</p>
     </div>
     <div class="prof">
@@ -586,6 +609,8 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
   c+=`<path d="${line(st2)}" fill="none" stroke="#e0b53a" stroke-width="3"/><path d="${line(st)}" fill="none" stroke="var(--red)" stroke-width="4"/>`;
   [20,160,285].forEach(x=>{c+=`<circle cx="${x}" cy="${st.find(q=>q[0]===x)[1]}" r="6" fill="var(--red)"/>`;});
   g3.innerHTML=c;
+  const g4=document.getElementById('g4');
+  if(g4){const cols=['#f3c13a','#ef7d6b','#e55a63','#d63a52','#c42a46','#8c1230'],hs=[12,40,48,58,66,74];let d='<path d="M10 84 H290" stroke="var(--line)" stroke-width="2"/>';cols.forEach((c,i)=>{const x=22+i*46;d+=`<rect x="${x}" y="${84-hs[i]}" width="30" height="${hs[i]}" rx="4" fill="${c}"/>`;});g4.innerHTML=d;}
 }
 </script>
 </body>
