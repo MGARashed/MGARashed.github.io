@@ -87,6 +87,27 @@ nav a:hover{color:var(--red)}
 .timeline li:last-child{padding-bottom:0}
 .press a.withthumb{display:flex;gap:14px;align-items:flex-start}
 .press a.withthumb img{width:96px;height:auto;flex:none;border-radius:4px;border:1px solid var(--line)}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.th{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--sun);border-radius:12px;padding:18px}
+.th.t1{border-top-color:#c4224f}.th.t2{border-top-color:var(--leaf)}
+.th span{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+.th h3{font-size:19px;margin:0 0 8px;line-height:1.2}
+.th p{font-size:15px;margin:0;color:var(--soft)}
+@media(max-width:760px){.themes{grid-template-columns:minmax(0,1fr)}}
+.card{list-style:none;margin:0 0 18px;padding:0;border-left:3px solid var(--sun);padding-left:16px}
+.card li{margin:0 0 10px;line-height:1.35}
+.card b{display:block;color:#fff;font-size:16px}
+.card span{display:block;color:#ecebe6;font-size:15px}
+.degs{font-size:14px;color:#e9d9a6;margin:-6px 0 18px 19px}
+.open{border-left:3px solid var(--sun);padding-left:12px;color:#f7f5ef}
+.open b{color:#e2b600}
+.glance{background:var(--panel);border-bottom:1px solid var(--line);padding:22px max(5vw,16px)}
+.glance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.glance-grid>div{display:flex;gap:14px;align-items:center}
+.glance-grid img{width:76px;height:76px;object-fit:cover;border-radius:12px;flex:none;border:2px solid var(--sun)}
+.glance-grid h3{font-size:18px;margin:0 0 4px;line-height:1.2}
+.glance-grid p{font-size:14px;margin:0;color:var(--soft);line-height:1.45}
+@media(max-width:900px){.glance-grid{grid-template-columns:minmax(0,1fr)}}
 .plate{position:relative;height:clamp(260px,34vw,400px);margin-top:28px}
 .plate svg{position:absolute;inset:0;width:100%;height:100%}
 .cap{font-size:13px;color:#e9d9a6;padding:10px 0 18px}
@@ -213,12 +234,16 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
         <div>
         <h1>Md Golam Azam</h1>
         <p class="nick">Also known as Rashed</p>
-        <p class="role">Plant geneticist working on apple genomics</p>
+        <p class="role">Plant breeder and geneticist</p>
         <p class="role" style="font-size:16px;margin-top:8px">Inaugural John Cripps Horticulture Scholar · Research Training Program (RTP) Scholar</p>
         </div>
       </div>
       <div>
-        <p>PhD candidate at the UWA Institute of Agriculture, The University of Western Australia, and Scientific Officer in the Plant Breeding Division of the Bangladesh Agricultural Research Institute (BARI), currently on study leave. I use long-read genome assembly, resequencing and multi-omics to understand how somatic mutations change fruit colour in the apple cultivar Cripps Pink.</p>
+        <ul class="card">
+          <li><b>PhD Candidate</b><span>UWA Institute of Agriculture, The University of Western Australia</span></li>
+          <li><b>Scientific Officer</b><span>Plant Breeding Division, Bangladesh Agricultural Research Institute (BARI) · on study leave</span></li>
+        </ul>
+        <p class="degs">MS, Genetics and Plant Breeding (BSMRAU) · BSc Ag (Hons) (SAU)</p>
         <div class="links">
           <a class="btn" href="mailto:md.azam@research.uwa.edu.au">Email me</a>
           <a class="btn ghost" href="https://scholar.google.com/citations?user=3GdARIYycJYC&amp;hl=en">Google Scholar</a>
@@ -235,6 +260,13 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
 <section class="band" id="research">
   <div class="wrap">
     <h2>Research</h2>
+    <p>I am a plant breeder and geneticist with more than ten years of research experience in Bangladesh, now pursuing a PhD in Australia. My work connects the field with the genome: evaluating crop diversity and screening for stress tolerance at BARI, and using genomic tools at UWA to uncover the genetic basis of fruit colour in apple. Across all of it, my goal is to turn genetic diversity into better crops.</p>
+    <div class="themes">
+      <div class="th t1"><span>Theme 1 · PhD, UWA</span><h3>Apple genomics and somatic mutations</h3><p>Genome assembly, resequencing and transcriptomics of Cripps Pink and its colour sports.</p></div>
+      <div class="th t2"><span>Theme 2 · BARI</span><h3>Germplasm and crop improvement</h3><p>Collecting, evaluating and selecting fruit, vegetable and oilseed genotypes for new varieties.</p></div>
+      <div class="th t3"><span>Theme 3 · BARI</span><h3>Stress tolerance and hydroponics</h3><p>Screening for low-phosphorus, drought and salinity tolerance, and soil-free crop production.</p></div>
+    </div>
+    <h3 style="margin:36px 0 12px">My PhD research</h3>
     <p>Many of the world's apple cultivars began as bud sports: a branch that carries a somatic mutation and bears fruit that looks different from the rest of the tree. My PhD, <em>Characterising Cripps Pink Apple and Its Mutants Using Advanced Genetic and Genomic Tools</em>, builds the genomic resources needed to find those mutations and link them to fruit colour.</p>
     <p>I aim to identify genetic and potential epigenetic variations behind important fruit traits, particularly skin colour, through comparative genomics and transcriptomics, and to translate these discoveries into practical molecular markers that support marker-assisted selection and accelerate apple breeding.</p>
     <div class="exps" style="margin-top:28px">
@@ -387,7 +419,7 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
       <ul class="timeline">
         <li><div class="when">July 2024</div><h3>John Cripps Horticulture Scholarship</h3><p>Inaugural recipient. PhD scholarship funded by the Western Australian Government, worth up to A$150,000, supporting research on the genetics of Cripps Pink.</p></li>
         <li><div class="when">October 2023</div><h3>Australian Government Research Training Program (RTP) Stipend Scholarship</h3><p>The University of Western Australia</p></li>
-        <li><div class="when">October 2019</div><h3>Dean's Award</h3></li>
+        <li><div class="when">October 2019</div><h3>Dean's Award</h3><p>Faculty of Agriculture, Sher-e-Bangla Agricultural University, Dhaka, for outstanding academic achievement in the BSc Ag (Hons) degree programme.</p></li>
       </ul>
       </div>
       <div>
@@ -533,6 +565,7 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
 
   // Built-in photos (seen by every visitor); photos added through the form follow them
   const photos=[
+    {src:'bari-speedbreeding.jpg',cap:'In the speed breeding laboratory at BARI with my MS supervisor, Dr Shalim Uddin',sub:'Crossing brassicas under LED lighting, Bangladesh'},
     {src:'wahsf.jpg',cap:'Presenting my PhD research at the WA Horticulture Science Forum',sub:'Research showcase on genetics and breeding, Bunbury, August 2026'},
     {src:'apbc2025.jpg',cap:'With Dr Sultan Mia at the DPIRD stall, APBC 2025',sub:'Sensory evaluation of advanced apple breeding lines, Fremantle, June 2025'},
     {src:'photo3.jpg',cap:'Red-fruited apples near harvest',sub:'Orchard fieldwork, Western Australia'},
