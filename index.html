@@ -182,8 +182,9 @@ nav{position:sticky}.menubtn{display:inline-flex}.menu{display:none;flex-basis:1
 .pubs p{font-size:15px;color:var(--soft);margin:0}
 .note{font-size:14px;color:var(--soft);margin-top:16px}
 .art{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.art li{display:grid;grid-template-columns:4em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
-.art .yr{font-family:"DM Serif Display",Georgia,serif;font-size:22px;color:var(--red);line-height:1.2}
+.art li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:14px;padding:7px 0;font-size:15px;line-height:1.5}
+.art li.ny{border-top:1px solid var(--line);padding-top:12px}
+.art .yr{font-family:"DM Serif Display",Georgia,serif;font-size:21px;color:var(--red);line-height:1.2}
 .art .t{font-weight:600;display:block;margin-bottom:2px}
 .art .a{color:var(--soft)}
 .art .j{font-style:italic}
@@ -227,7 +228,7 @@ nav{position:sticky}.menubtn{display:inline-flex}.menu{display:none;flex-basis:1
 .award div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
 .award b{display:block;font-size:16px}
 .award span{font-size:14px;color:var(--soft)}
-@media(max-width:600px){.art li{grid-template-columns:minmax(0,1fr);gap:2px}.award{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.art li{grid-template-columns:2.9em minmax(0,1fr);gap:8px;font-size:14.5px}.art .yr{font-size:18px}.award{grid-template-columns:minmax(0,1fr)}}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -637,12 +638,13 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
     el.innerHTML=photos.map(p=>`<figure${p.wide?' class="wide"':''}><div class="ph"><img src="${p.src}" alt="${p.cap}" loading="lazy"></div><figcaption>${p.cap}<span>${p.sub}</span></figcaption></figure>`).join('')
       +dbPhotos.map(p=>`<figure><div class="ph"><img src="/_blob/${esc(encodeURIComponent(p.assetId))}" alt="${esc(p.cap)}" loading="lazy"></div><figcaption>${esc(p.cap)}<span>${esc(p.sub)}</span>${isOwner?`<button type="button" class="del" data-ph="${esc(p.id)}">Remove</button>`:''}</figcaption></figure>`).join('');
   };
-  const staticArts=arts.map(([y,a,t,j])=>({y,html:`<span class="t">${t}</span><span class="a">${a}.</span> <span class="j">${j}</span>`}));
+  const vanc=(y,a,t,j)=>{const m=String(j).match(/^(.*?)\s(\d+(?:\(\d+\))?(?::[\d–-]+)?)(.*)$/);const jn=m?m[1]:j,vol=m?m[2]:'',tail=m?m[3]:'';return `${String(a).replace(/\.$/,'')}. ${t}. <i>${jn}</i>. ${y}${vol?';'+vol:''}.${tail}`;};
+  const staticArts=arts.map(([y,a,t,j])=>({y,html:vanc(y,a,t,j)}));
   const renderArts=()=>{
-    const extra=dbPubs.filter(p=>p.kind!=='manuscript').map(p=>({y:Number(p.year)||0,html:`<span class="t">${esc(p.title)}</span><span class="a">${authHtml(p.authors)}.</span> <span class="j">${esc(p.journal)}</span>${doiLink(p.doi)}${isOwner?`<br><button type="button" class="del" data-pub="${esc(p.id)}">Remove</button>`:''}`}));
+    const extra=dbPubs.filter(p=>p.kind!=='manuscript').map(p=>({y:Number(p.year)||0,html:`${authHtml(p.authors)}. ${esc(p.title)}. <i>${esc(p.journal)}</i>. ${esc(p.year)}.${doiLink(p.doi)}${isOwner?`<br><button type="button" class="del" data-pub="${esc(p.id)}">Remove</button>`:''}`}));
     const all=[...extra.sort((a,b)=>b.y-a.y),...staticArts].sort((a,b)=>b.y-a.y);
     let prev=0;
-    document.getElementById('arts').innerHTML=all.map(r=>{const show=r.y!==prev;prev=r.y;return `<li><span class="yr">${show?r.y:''}</span><div>${r.html}</div></li>`;}).join('');
+    document.getElementById('arts').innerHTML=all.map(r=>{const show=r.y!==prev;prev=r.y;return `<li${show?' class="ny"':''}><span class="yr">${show?r.y:''}</span><div>${r.html}</div></li>`;}).join('');
     document.getElementById('mssx').innerHTML=dbPubs.filter(p=>p.kind==='manuscript').map(p=>`<li><span class="tag">${esc(p.status||'Manuscript')}</span><div><h3>${esc(p.title)}</h3><p>${authHtml(p.authors)} · <em>${esc(p.journal)}</em>${doiLink(p.doi)}</p>${isOwner?`<button type="button" class="del" data-pub="${esc(p.id)}">Remove</button>`:''}</div></li>`).join('');
   };
   renderGal();renderArts();
