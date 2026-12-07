@@ -44,11 +44,13 @@ h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-heigh
 h1{font-size:clamp(40px,6vw,64px)}
 h2{font-size:clamp(30px,4vw,42px);margin-bottom:18px}
 h3{font-size:24px;margin-bottom:8px}
-p{margin:0 0 14px;max-width:68ch}
+p{margin:0 0 14px}
+.intro{max-width:none;font-size:17px}
+.wide{max-width:none}
 .band{padding-block:clamp(28px,4vw,52px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 nav{position:relative;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 22px;padding:12px max(.6vw,6px) 12px max(1.5vw,12px);max-width:none}
 nav b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:20px;margin-right:auto}
 nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 0}
 @media(hover:hover){nav a:hover{color:var(--red)}}
@@ -62,6 +64,29 @@ nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 0}
 .btn:hover{background:#fff;color:#1c1c1c;border-color:#fff}
 .nk{font-size:.5em;color:#e9d9a6;white-space:nowrap}
 .hero .schol{color:#a9d6a0}
+/* white banner, stacked */
+.hero{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+.hero p{color:inherit}
+.hero .role{color:var(--red)}
+.hero .nk{color:var(--red)}
+.hero .schol{color:var(--leaf)}
+.hero .card b{color:var(--ink)}
+.hero .card span{color:var(--soft)}
+.hero .degs{color:var(--soft)}
+.hero .btn.ghost{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.hero .btn:hover{background:var(--sun);color:#1c1c1c;border-color:var(--sun)}
+.hero .top{grid-template-columns:minmax(0,1fr)!important;gap:26px;max-width:1040px}
+@media(min-width:601px){.who h1{white-space:nowrap}}
+.hero .wdet{margin-top:14px}
+.hero .wdet .card{margin-bottom:8px}
+.hero .wdet .card li{margin-bottom:6px}
+.hero .degs{margin:0 0 14px 19px;font-weight:600;color:var(--ink)!important}
+.hero .wdet .links{margin:0}
+.hero .who .avatar{max-width:240px}
+.hero .top{gap:20px!important}
+.hero.band{padding-bottom:clamp(18px,2.4vw,30px)}
+#research.band{padding-top:clamp(18px,2.4vw,30px)}
+@media(max-width:600px){.hero .who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px}.hero .wtxt{display:contents}.hero .who .avatar{grid-row:1;grid-column:1;align-self:stretch}.hero .whead{grid-row:1;grid-column:2}.hero .wdet{grid-row:2;grid-column:1/-1;margin-top:8px}}
 .who{align-items:stretch!important}
 .who .avatar{align-self:stretch;width:auto;height:auto;aspect-ratio:4/5;max-width:210px;margin:0}
 .who h1{line-height:1.05;font-size:clamp(34px,3.4vw,52px)}
@@ -83,7 +108,9 @@ nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 0}
 .menubtn[aria-expanded="true"] .bars{background:transparent}
 .menubtn[aria-expanded="true"] .bars::before{top:0;transform:rotate(45deg)}
 .menubtn[aria-expanded="true"] .bars::after{top:0;transform:rotate(-45deg)}
-@media(max-width:899px){nav{position:sticky}.menubtn{display:inline-flex}.menu{display:none;flex-basis:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 0 6px}.menu.shown{display:grid}.menu a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 6px;border:1px solid var(--line);border-radius:10px;font-size:14.5px;line-height:1.2;color:var(--ink)}}
+nav{position:sticky}.menubtn{display:inline-flex}.menu{display:none;flex-basis:100%;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;padding:8px 0 6px}.menu.shown{display:grid}.menu a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 6px;border:1px solid var(--line);border-radius:10px;font-size:14.5px;line-height:1.2;color:var(--ink)}
+@media(max-width:599px){.menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.menu{grid-template-columns:repeat(9,minmax(0,1fr))}}
 
 @media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:last-child:nth-child(odd){grid-column:1/-1}}
 .subr{margin-top:clamp(32px,4vw,48px)}
@@ -253,25 +280,27 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
     <div class="top">
       <div class="who">
         <img class="avatar" src="profile-v2.jpg" alt="Md Golam Azam" width="180" height="225">
-        <div>
+        <div class="wtxt">
+        <div class="whead">
         <h1><span class="nm">Md Golam Azam</span> <span class="nk">(Rashed)</span></h1>
         <p class="role">Plant breeder and geneticist</p>
         <p class="role schol" style="font-size:16px;margin-top:8px">Inaugural John Cripps Horticulture Scholar · Research Training Program (RTP) Scholar</p>
         </div>
-      </div>
-      <div>
+        <div class="wdet">
         <ul class="card">
           <li><b>PhD Candidate</b><span>UWA Institute of Agriculture, The University of Western Australia</span></li>
           <li><b>Scientific Officer</b><span>Plant Breeding Division, Bangladesh Agricultural Research Institute (BARI) · on study leave</span></li>
         </ul>
         <p class="degs">MS, Genetics and Plant Breeding (BSMRAU) · BSc Ag (Hons) (SAU)</p>
-        <div class="links">
+          <div class="links">
           <a class="btn" href="mailto:md.azam@research.uwa.edu.au">Email me</a>
           <a class="btn ghost" href="https://scholar.google.com/citations?user=3GdARIYycJYC&amp;hl=en">Google Scholar</a>
           <a class="btn ghost" href="https://orcid.org/0000-0002-0183-650X">ORCID</a>
           <a class="btn ghost" href="https://www.researchgate.net/profile/Md-Azam-4">ResearchGate</a>
           <a class="btn ghost" href="https://www.linkedin.com/in/md-golam-azam-496b5a158/">LinkedIn</a>
           <a class="btn ghost" href="https://github.com/MGARashed">GitHub</a>
+        </div>
+        </div>
         </div>
       </div>
     </div>
@@ -281,15 +310,15 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
 <section class="band" id="research">
   <div class="wrap">
     <h2>Research</h2>
-    <p>I am a plant breeder and geneticist with more than ten years of research experience in Bangladesh, now pursuing a PhD in Australia. My work connects the field with the genome: evaluating crop diversity and screening for stress tolerance at BARI, and using genomic tools at UWA to uncover the genetic basis of fruit colour in apple. Across all of it, my goal is to turn genetic diversity into better crops.</p>
+    <p class="intro">I am a plant breeder and geneticist with more than ten years of research experience in Bangladesh, now pursuing a PhD in Australia. My work connects the field with the genome: evaluating crop diversity and screening for stress tolerance at BARI, and using genomic tools at UWA to uncover the genetic basis of fruit colour in apple. Across all of it, my goal is to turn genetic diversity into better crops.</p>
     <div class="themes">
       <div class="th t1"><span>Theme 1 · PhD, UWA</span><h3>Apple genomics and somatic mutations</h3><p>Genome assembly, resequencing and transcriptomics of Cripps Pink and its colour sports.</p></div>
       <div class="th t2"><span>Theme 2 · BARI</span><h3>Germplasm and crop improvement</h3><p>Collecting, evaluating and selecting fruit, vegetable and oilseed genotypes for new varieties.</p></div>
       <div class="th t3"><span>Theme 3 · BARI</span><h3>Stress tolerance and hydroponics</h3><p>Screening for low-phosphorus, drought and salinity tolerance, and soil-free crop production.</p></div>
     </div>
     <h3 style="margin:36px 0 12px">My PhD research</h3>
-    <p>Many of the world's apple cultivars began as bud sports: a branch that carries a somatic mutation and bears fruit that looks different from the rest of the tree. My PhD, <em>Characterising Cripps Pink Apple and Its Mutants Using Advanced Genetic and Genomic Tools</em>, builds the genomic resources needed to find those mutations and link them to fruit colour.</p>
-    <p>I aim to identify genetic and potential epigenetic variations behind important fruit traits, particularly skin colour, through comparative genomics and transcriptomics, and to translate these discoveries into practical molecular markers that support marker-assisted selection and accelerate apple breeding.</p>
+    <p class="wide">Many of the world's apple cultivars began as bud sports: a branch that carries a somatic mutation and bears fruit that looks different from the rest of the tree. My PhD, <em>Characterising Cripps Pink Apple and Its Mutants Using Advanced Genetic and Genomic Tools</em>, builds the genomic resources needed to find those mutations and link them to fruit colour.</p>
+    <p class="wide">I aim to identify genetic and potential epigenetic variations behind important fruit traits, particularly skin colour, through comparative genomics and transcriptomics, and to translate these discoveries into practical molecular markers that support marker-assisted selection and accelerate apple breeding.</p>
     <div class="exps" style="margin-top:28px">
       <article class="exp">
         <svg viewBox="0 0 300 92" aria-hidden="true" id="g1"></svg>
@@ -353,7 +382,7 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
 <section class="band" id="publications">
   <div class="wrap">
     <h2>Publications</h2>
-    <p>20 peer-reviewed articles in plant breeding, genetics and crop science, plus current manuscripts from my PhD. Citation metrics are on <a href="https://scholar.google.com/citations?user=3GdARIYycJYC&amp;hl=en">Google Scholar</a>.</p>
+    <p class="wide">20 peer-reviewed articles in plant breeding, genetics and crop science, plus current manuscripts from my PhD. Citation metrics are on <a href="https://scholar.google.com/citations?user=3GdARIYycJYC&amp;hl=en">Google Scholar</a>.</p>
     <h3 style="margin:28px 0 8px">Manuscripts</h3>
     <ul class="pubs">
       <li><span class="tag">In review</span><div><h3>A haplotype-resolved, chromosome-level genome assembly of the apple cultivar Cripps Pink</h3><p>Azam MG et al. · Data descriptor for <em>Scientific Data</em></p></div></li>
@@ -464,12 +493,14 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
         <img src="cripps-scholar.jpg" alt="John Cripps Horticulture Scholarship handover ceremony: Golam Azam with Alwyne Parker, Jack Parker, Rohan Prince and Minister Jackie Jarvis" loading="lazy">
         <figcaption>John Cripps' daughter Alwyne Parker (back left), her son DPIRD technical officer Jack Parker, DPIRD horticulture and irrigated agriculture Director Rohan Prince, with Agriculture and Food Minister Jackie Jarvis and inaugural John Cripps Scholarship recipient Golam Azam. Photo: DPIRD</figcaption>
       </figure>
+      <div class="press" style="margin-top:18px">
+        <a class="withthumb" href="https://www.wa.gov.au/government/media-statements/Cook-Labor-Government/Horticulture-scholarship-to-unlock-Pink-Lady-mystery--20240621"><img src="media-wagov.jpg" alt="WA Government media statement page" loading="lazy"><div><span>Government of Western Australia, media statement · 21 June 2024</span><b>Horticulture scholarship to unlock Pink Lady mystery</b></div></a>
+      </div>
       </div>
       <div>
       <div class="press">
         <a class="withthumb" href="https://www.uwa.edu.au/institutes/institute-of-agriculture/-/media/uwa-institute-of-agriculture/documents/annual-reports/ioa-annual-research-report-2024.pdf"><img src="ioa2024.jpg" alt="Page 103 of the UWA Institute of Agriculture Annual Research Report 2024" loading="lazy"><div><span>UWA Institute of Agriculture · Annual Research Report 2024, page 103</span><b>Characterising Cripps Pink apple and its mutants using advanced genetic and genomic tools</b><span style="margin-top:4px">My PhD project featured as a research highlight. Page image: UWA Institute of Agriculture.</span></div></a>
         <a class="withthumb" href="https://www.uwa.edu.au/news/article/2024/june/inaugural-john-cripps-scholar-bites-into-big-apple-project"><img src="media-uwa.jpg" alt="UWA news article page" loading="lazy"><div><span>The University of Western Australia · 25 June 2024</span><b>Inaugural John Cripps scholar bites into big apple project</b></div></a>
-        <a class="withthumb" href="https://www.wa.gov.au/government/media-statements/Cook-Labor-Government/Horticulture-scholarship-to-unlock-Pink-Lady-mystery--20240621"><img src="media-wagov.jpg" alt="WA Government media statement page" loading="lazy"><div><span>Government of Western Australia, media statement · 21 June 2024</span><b>Horticulture scholarship to unlock Pink Lady mystery</b></div></a>
         <a class="withthumb" href="https://www.dhakatribune.com/bangladesh/agriculture/200466/bari-sees-success-in-hydroponic-farming-in"><img src="media-dhakatribune.jpg" alt="Dhaka Tribune article page" loading="lazy"><div><span>Dhaka Tribune · 3 February 2020</span><b>BARI sees success in hydroponic farming in Chittagong</b><span style="margin-top:4px">Interviewed as Scientific Officer at BARI's Chattogram research station on growing vegetables and strawberries without soil.</span></div></a>
         <a class="withthumb" href="https://youtu.be/VFxPiIO0XSs"><img src="media-tv.jpg" alt="Still from the Independent Television report" loading="lazy"><div><span>Independent Television, Bangladesh · 2020 · Video</span><b>&#9654; Success in farming with only water, without soil</b><span style="margin-top:4px">TV report (in Bangla) on hydroponic crop production at BARI, Chattogram; watch on YouTube.</span></div></a>
       </div>
