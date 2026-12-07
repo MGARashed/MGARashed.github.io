@@ -51,7 +51,7 @@ nav{position:relative;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
 nav b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:20px;margin-right:auto}
 nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 0}
-nav a:hover{color:var(--red)}
+@media(hover:hover){nav a:hover{color:var(--red)}}
 .hero{background:var(--deep);color:#f7f5ef}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 48px;align-items:center}
 .hero .role{font-size:19px;color:#e9d9a6;margin:14px 0 0}
@@ -60,20 +60,37 @@ nav a:hover{color:var(--red)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;background:#e2b600;color:#2b2b2b;font-weight:600;font-size:15px;text-decoration:none}
 .btn.ghost{background:transparent;color:#fff;border:1.5px solid #ffffff88}
 .btn:hover{background:#fff;color:#1c1c1c;border-color:#fff}
+.nk{font-size:.5em;color:#e9d9a6;white-space:nowrap}
+.hero .schol{color:#a9d6a0}
+.who{align-items:stretch!important}
+.who .avatar{align-self:stretch;width:auto;height:auto;aspect-ratio:4/5;max-width:210px;margin:0}
+.who h1{line-height:1}
+.who>div>:last-child{margin-bottom:0}
 .nick{margin:6px 0 0;font-size:17px;color:#e9d9a6;font-style:italic}
 .who{display:flex;gap:24px;align-items:center}
-.avatar{width:clamp(96px,12vw,150px);height:clamp(96px,12vw,150px);border-radius:50%;object-fit:cover;border:4px solid var(--sun);flex:none}
-@media(max-width:600px){.who{flex-direction:column;align-items:flex-start;gap:16px}}
+.avatar{width:clamp(120px,14vw,180px);aspect-ratio:4/5;height:auto;border-radius:20px;object-fit:cover;object-position:center top;border:3px solid var(--sun);flex:none}
+@media(max-width:600px){.who{gap:14px}.who .avatar{width:108px;aspect-ratio:auto;border-width:2px;border-radius:14px}.who h1{font-size:27px}.nk{font-size:.62em}.who .nick{font-size:14.5px;margin-top:4px}.who .role{font-size:15.5px;margin-top:8px}.who .role[style]{font-size:13.5px!important;margin-top:6px!important}}
 .facthead{margin-top:clamp(32px,4vw,48px);margin-bottom:14px}
 .facthead h3{margin-bottom:6px}
 .facthead p{color:var(--soft);margin:0}
 @media(min-width:900px){nav{position:sticky}}
+.menu{display:flex;flex-wrap:wrap;gap:6px 22px}
+.menubtn{display:none;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.bars,.bars::before,.bars::after{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative}
+.bars::before,.bars::after{content:"";position:absolute;left:0}
+.bars::before{top:-6px}.bars::after{top:6px}
+.menubtn[aria-expanded="true"] .bars{background:transparent}
+.menubtn[aria-expanded="true"] .bars::before{top:0;transform:rotate(45deg)}
+.menubtn[aria-expanded="true"] .bars::after{top:0;transform:rotate(-45deg)}
+@media(max-width:899px){nav{position:sticky}.menubtn{display:inline-flex}.menu{display:none;flex-basis:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 0 6px}.menu.shown{display:grid}.menu a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 6px;border:1px solid var(--line);border-radius:10px;font-size:14.5px;line-height:1.2;color:var(--ink)}}
+
 @media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:last-child:nth-child(odd){grid-column:1/-1}}
 .subr{margin-top:clamp(32px,4vw,48px)}
 .subr h3{margin:0 0 8px}
 .subr p+h3,.chips2+h3{margin-top:24px}
 .chips2{display:flex;flex-wrap:wrap;gap:8px}
 .chips2 span{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--sun);border-radius:6px;padding:6px 12px;font-size:14px}
+.cropsh{font-size:14px;font-weight:600;color:var(--soft);margin:18px 0 8px}
 .chips2.m span{border-left-color:var(--leaf)}
 .bari{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
 .bari div{border-top:3px solid var(--leaf);padding-top:10px}
@@ -214,15 +231,18 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
 <nav aria-label="Main">
   <div class="wrap">
     <b>M. G. Azam</b>
-    <a href="#research">Research</a>
-    <a href="#publications">Publications</a>
-    <a href="#data">Data &amp; code</a>
-    <a href="#career">Career</a>
-    <a href="#awards">Awards</a>
-    <a href="#media">Media</a>
-    <a href="#training">Training</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#contact">Contact</a>
+    <button class="menubtn" type="button" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <div class="menu" id="menu">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#data">Data &amp; code</a>
+      <a href="#career">Career</a>
+      <a href="#awards">Awards</a>
+      <a href="#media">Media</a>
+      <a href="#training">Training</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </div>
   </div>
 </nav>
 
@@ -230,12 +250,11 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
   <div class="wrap">
     <div class="top">
       <div class="who">
-        <img class="avatar" src="profile-v2.jpg" alt="Md Golam Azam" width="150" height="150">
+        <img class="avatar" src="profile-v2.jpg" alt="Md Golam Azam" width="180" height="225">
         <div>
-        <h1>Md Golam Azam</h1>
-        <p class="nick">Also known as Rashed</p>
+        <h1>Md Golam Azam <span class="nk">(Rashed)</span></h1>
         <p class="role">Plant breeder and geneticist</p>
-        <p class="role" style="font-size:16px;margin-top:8px">Inaugural John Cripps Horticulture Scholar · Research Training Program (RTP) Scholar</p>
+        <p class="role schol" style="font-size:16px;margin-top:8px">Inaugural John Cripps Horticulture Scholar · Research Training Program (RTP) Scholar</p>
         </div>
       </div>
       <div>
@@ -318,12 +337,12 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
     </div>
     <div class="subr">
       <h3>Earlier research at BARI (2013 – present)</h3>
-      <p>Before my PhD, I spent more than ten years as a plant breeder at BARI, mostly at the Chattogram research station, developing 25 and running 37 research programmes on field crops, fruit and vegetables.</p>
+      <p>Over ten years at BARI, mostly at Chattogram, I developed 25 and ran 37 research programmes.</p>
       <div class="bari">
-        <div><h4>Breeding and stress tolerance</h4><p>Screening maize inbreds and hybrids for low-phosphorus and drought tolerance, including high-throughput root phenotyping; hydroponic screening for salinity and low-phosphorus tolerance; genetic variability and path analysis in rice; heterosis and combining ability in bottle gourd.</p></div>
-        <div><h4>Fruit germplasm and improvement</h4><p>Collecting and evaluating germplasm of guava, pummelo, star gooseberry, aonla, jackfruit, variegated sweet orange, exotic date palm and bilimbi; mango hybridisation; off-season dragon fruit production through night-break lighting.</p></div>
-        <div><h4>Vegetables, oilseeds and pulses</h4><p>Evaluating 130 eggplant genotypes; seed production in broccoli; sowing time of mustard varieties and phenotyping of <em>Brassica juncea</em>; spacing in pea and hyacinth bean; lentil–cowpea mixed cropping; proso millet diversity.</p></div>
-        <div><h4>Hydroponics and hill agriculture</h4><p>Growing safe vegetables and strawberries in soil-free hydroponic culture, featured in national media; crop intensification, weed management and modern cultivation training for farmers in the Chittagong Hill Tracts.</p></div>
+        <div><h4>Oilseed crops</h4><p>Rapeseed-mustard (<em>Brassica napus</em>, <em>B. rapa</em>, <em>B. juncea</em>), groundnut, sesame and sunflower.</p></div>
+        <div><h4>Stress tolerance</h4><p>Low-phosphorus and drought screening in maize; hydroponic salinity screening.</p></div>
+        <div><h4>Fruit and vegetables</h4><p>Germplasm of guava, pummelo, jackfruit and minor fruits, eggplant and hyacinth bean; mango and bottle gourd hybridisation; off-season dragon fruit.</p></div>
+        <div><h4>Hydroponics and hill farming</h4><p>Soil-free vegetables and strawberries; farmer training in the Chittagong Hill Tracts.</p></div>
       </div>
     </div>
   </div>
@@ -664,6 +683,12 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
   const g4=document.getElementById('g4');
   if(g4){const cols=['#f3c13a','#ef7d6b','#e55a63','#d63a52','#c42a46','#8c1230'],hs=[12,40,48,58,66,74];let d='<path d="M10 84 H290" stroke="var(--line)" stroke-width="2"/>';cols.forEach((c,i)=>{const x=22+i*46;d+=`<rect x="${x}" y="${84-hs[i]}" width="30" height="${hs[i]}" rx="4" fill="${c}"/>`;});g4.innerHTML=d;}
 }
+
+(function(){var b=document.querySelector('.menubtn'),m=document.getElementById('menu');if(!b||!m)return;
+function set(o){m.classList.toggle("shown",o);b.setAttribute('aria-expanded',o?'true':'false');}
+b.addEventListener('click',function(){set(!m.classList.contains("shown"));});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
 </script>
 </body>
 </html>
