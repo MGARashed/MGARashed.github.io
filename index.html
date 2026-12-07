@@ -400,19 +400,6 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
     <p class="note">Titles of manuscripts not yet published are working titles.</p>
     <h3 style="margin:36px 0 8px">Peer-reviewed articles</h3>
     <ol class="art" id="arts"></ol>
-    <form class="admin" id="pubForm" hidden>
-      <h3>Add a publication</h3>
-      <div class="fields">
-        <label>Type<select id="pKind"><option value="article">Peer-reviewed article</option><option value="manuscript">Manuscript (not yet published)</option></select></label>
-        <label>Year<input type="number" id="pYear" min="1990" max="2100" value="2026" required></label>
-        <label>Status (manuscripts)<input type="text" id="pStatus" placeholder="Submitted, In review, Accepted…"></label>
-        <label class="wide">Authors<input type="text" id="pAuth" required placeholder="Azam MG, Mia S, Considine MJ, Siddique KHM"></label>
-        <label class="wide">Title<input type="text" id="pTitle" required></label>
-        <label>Journal, volume, pages<input type="text" id="pJour" required placeholder="Horticulture Research 13:123"></label>
-        <label>DOI or link<input type="text" id="pDoi" placeholder="10.1093/hr/uhae001"></label>
-      </div>
-      <button type="submit" class="go">Add publication</button> <span class="msg" id="pubMsg" role="status"></span>
-    </form>
   </div>
 </section>
 
@@ -559,15 +546,6 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
     <h2>Research in pictures</h2>
     <p>Moments from the orchard, the lab and the field.</p>
     <div class="gal" id="gal"></div>
-    <form class="admin" id="galForm" hidden>
-      <h3>Add a photo</h3>
-      <div class="fields">
-        <label>Photo<input type="file" id="phFile" accept="image/*" required></label>
-        <label>Caption<input type="text" id="phCap" required placeholder="e.g. Hi-C library preparation"></label>
-        <label>Detail line<input type="text" id="phSub" placeholder="e.g. UWA, March 2026"></label>
-      </div>
-      <button type="submit" class="go">Upload photo</button> <span class="msg" id="galMsg" role="status"></span>
-    </form>
   </div>
 </section>
 
@@ -662,7 +640,7 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
     }catch(err){b.disabled=false;b.textContent='Could not remove';}
   });
 
-  document.getElementById('pubForm').addEventListener('submit',async e=>{
+  document.getElementById('pubForm')?.addEventListener('submit',async e=>{
     e.preventDefault();
     const msg=document.getElementById('pubMsg'),btn=e.target.querySelector('.go');
     const v=id=>document.getElementById(id).value.trim();
@@ -673,7 +651,7 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
     btn.disabled=false;
   });
 
-  document.getElementById('galForm').addEventListener('submit',async e=>{
+  document.getElementById('galForm')?.addEventListener('submit',async e=>{
     e.preventDefault();
     const msg=document.getElementById('galMsg'),btn=e.target.querySelector('.go');
     const f=document.getElementById('phFile').files[0];
@@ -696,7 +674,7 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
       db=await window.claude.use('db');
       if(isOwner)assets=await window.claude.use('assets');
     }catch(_){return;}
-    if(isOwner&&db){document.getElementById('pubForm').hidden=false;document.getElementById('galForm').hidden=false;renderGal();renderArts();}
+    if(isOwner&&db&&document.getElementById('pubForm')){document.getElementById('pubForm').hidden=false;document.getElementById('galForm').hidden=false;renderGal();renderArts();}
     if(!db)return;
     db.collection('pubs').onSnapshot(s=>{dbPubs=s.docs.map(d=>({id:d.id,...d.data()}));renderArts();},()=>{});
     db.collection('photos').orderBy('added','asc').onSnapshot(s=>{dbPhotos=s.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.assetId);renderGal();},()=>{});
