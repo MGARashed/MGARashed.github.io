@@ -327,6 +327,22 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
 .more[open]>summary::before{content:"−"}
 .more>summary:hover{border-color:var(--sun)}
 .more[open]>summary{margin-bottom:14px}
+
+.totop{position:fixed;right:max(16px,2vw);bottom:max(16px,2vw);z-index:60;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px;border-radius:999px;background:#2b2b2b;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;box-shadow:0 4px 14px #0003;border:1.5px solid var(--sun)}
+.totop span{color:var(--sun);font-size:17px;line-height:1}
+.totop[hidden]{display:none}
+.totop:hover{background:#000}
+
+.galtabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:22px 0 4px}
+.galtabs button{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;text-align:left;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;min-height:64px}
+.galtabs button b{font-size:16px;font-weight:600}
+.galtabs button span{grid-column:1;font-size:13.5px;color:var(--soft)}
+.galtabs button em{grid-column:2;grid-row:1/3;font-style:normal;font-weight:700;font-size:14px;min-width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.galtabs button[aria-selected="true"]{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 14%,var(--bg))}
+.galtabs button[aria-selected="true"] em{background:var(--sun);color:#1c1c1c}
+.galtabs button:hover{border-color:var(--sun)}
+@media(max-width:600px){.galtabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.galtabs button{padding:10px 8px;min-height:58px;grid-template-columns:1fr;text-align:center;justify-items:center;gap:4px}.galtabs button b{font-size:13.5px;line-height:1.2}.galtabs button span{display:none}.galtabs button em{grid-column:1;grid-row:auto;min-width:24px;height:22px;font-size:12px}}
+#gal .gal[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -619,7 +635,8 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
   <div class="wrap">
     <h2>Research in pictures</h2>
     <p>Moments from the orchard, the lab and the field.</p>
-    <div class="gal" id="gal"><figure class="wide"><div class="ph"><img src="bari-speedbreeding.jpg" alt="Speed breeding laboratory, BARI" loading="lazy"></div><figcaption>Speed breeding laboratory, BARI<span>With my MS supervisor, Dr Shalim Uddin · crossing brassicas under LED lighting</span></figcaption></figure><figure><div class="ph"><img src="wahsf.jpg" alt="Presenting my PhD research" loading="lazy"></div><figcaption>Presenting my PhD research<span>WA Horticulture Science Forum, Bunbury, August 2026</span></figcaption></figure><figure class="wide"><div class="ph"><img src="apbc2025.jpg" alt="With Dr Sultan Mia at APBC 2025" loading="lazy"></div><figcaption>With Dr Sultan Mia at APBC 2025<span>DPIRD stall · sensory evaluation of apple breeding lines, Fremantle, June 2025</span></figcaption></figure><figure><div class="ph"><img src="photo3.jpg" alt="Red-fruited apples near harvest" loading="lazy"></div><figcaption>Red-fruited apples near harvest<span>Orchard fieldwork, Western Australia</span></figcaption></figure><figure><div class="ph"><img src="photo6.jpg" alt="Hand-crossing apple blossoms" loading="lazy"></div><figcaption>Hand-crossing apple blossoms<span>Controlled pollination at full bloom</span></figcaption></figure><figure><div class="ph"><img src="photo4.jpg" alt="Preparing samples at the bench" loading="lazy"></div><figcaption>Preparing samples at the bench<span>Laboratory work</span></figcaption></figure><figure><div class="ph"><img src="photo5.jpg" alt="Extraction in the fume hood" loading="lazy"></div><figcaption>Extraction in the fume hood<span>Laboratory work</span></figcaption></figure><figure><div class="ph"><img src="photo2.jpg" alt="With Dr Sultan Mia" loading="lazy"></div><figcaption>With Dr Sultan Mia<span>PhD co-supervisor · orchard fieldwork, Western Australia</span></figcaption></figure><figure><div class="ph"><img src="photo7.jpg" alt="Leaf collection from glasshouse seedlings" loading="lazy"></div><figcaption>Leaf collection from glasshouse seedlings<span>Sampling for marker-assisted selection</span></figcaption></figure><figure><div class="ph"><img src="apples-bench.jpg" alt="With Cripps Pink apples" loading="lazy"></div><figcaption>With Cripps Pink apples<span>The fruit at the heart of my PhD</span></figcaption></figure><figure><div class="ph"><img src="japan-lab.jpg" alt="Lab work at Shimane University" loading="lazy" style="object-position:center 62%"></div><figcaption>Lab work at Shimane University<span>Hydroponics training, Japan, August 2022</span></figcaption></figure><figure><div class="ph"><img src="japan-melon.jpg" alt="Hydroponic melon greenhouse" loading="lazy"></div><figcaption>Hydroponic melon greenhouse<span>Field visit during hydroponics training, Shimane University, Japan, 2022</span></figcaption></figure><figure><div class="ph"><img src="japan-plantfactory.jpg" alt="Indoor hydroponic growing system" loading="lazy"></div><figcaption>Indoor hydroponic growing system<span>Plant factory visit, Shimane University, Japan, 2022</span></figcaption></figure></div>
+    <div class="galtabs" id="galTabs" role="tablist" aria-label="Photo groups"><button type="button" role="tab" id="gt-wa" aria-controls="gp-wa" aria-selected="true" data-g="wa"><b>PhD research</b><span>Western Australia</span><em>9</em></button><button type="button" role="tab" id="gt-jp" aria-controls="gp-jp" aria-selected="false" data-g="jp"><b>Hydroponics training</b><span>Japan</span><em>3</em></button><button type="button" role="tab" id="gt-bd" aria-controls="gp-bd" aria-selected="false" data-g="bd"><b>Crop improvement</b><span>BARI, Bangladesh</span><em>7</em></button></div>
+    <div id="gal"><div class="gal" id="gp-wa" role="tabpanel" aria-labelledby="gt-wa" data-g="wa"><figure><div class="ph"><img src="wahsf.jpg" alt="Presenting my PhD research" loading="lazy"></div><figcaption>Presenting my PhD research<span>WA Horticulture Science Forum, Bunbury, August 2026</span></figcaption></figure><figure><div class="ph"><img src="apbc2025.jpg" alt="With Dr Sultan Mia at APBC 2025" loading="lazy"></div><figcaption>With Dr Sultan Mia at APBC 2025<span>DPIRD stall · sensory evaluation of apple breeding lines, Fremantle, June 2025</span></figcaption></figure><figure><div class="ph"><img src="photo3.jpg" alt="Red-fruited apples near harvest" loading="lazy"></div><figcaption>Red-fruited apples near harvest<span>Orchard fieldwork, Western Australia</span></figcaption></figure><figure><div class="ph"><img src="photo6.jpg" alt="Collecting leaf samples for DNA extraction" loading="lazy"></div><figcaption>Collecting leaf samples for DNA extraction<span>Orchard sampling at full bloom, Western Australia</span></figcaption></figure><figure><div class="ph"><img src="photo4.jpg" alt="Preparing samples at the bench" loading="lazy"></div><figcaption>Preparing samples at the bench<span>Laboratory work</span></figcaption></figure><figure><div class="ph"><img src="photo5.jpg" alt="Extraction in the fume hood" loading="lazy"></div><figcaption>Extraction in the fume hood<span>Laboratory work</span></figcaption></figure><figure><div class="ph"><img src="photo2.jpg" alt="With Dr Sultan Mia" loading="lazy"></div><figcaption>With Dr Sultan Mia<span>PhD co-supervisor · orchard fieldwork, Western Australia</span></figcaption></figure><figure><div class="ph"><img src="photo7.jpg" alt="Leaf collection from glasshouse seedlings" loading="lazy"></div><figcaption>Leaf collection from glasshouse seedlings<span>Sampling for marker-assisted selection</span></figcaption></figure><figure><div class="ph"><img src="apples-bench.jpg" alt="With Cripps Pink apples" loading="lazy"></div><figcaption>With Cripps Pink apples<span>The fruit at the heart of my PhD</span></figcaption></figure></div><div class="gal" id="gp-jp" role="tabpanel" aria-labelledby="gt-jp" data-g="jp" hidden=""><figure><div class="ph"><img src="japan-lab.jpg" alt="Lab work at Shimane University" loading="lazy" style="object-position:center 62%"></div><figcaption>Lab work at Shimane University<span>Hydroponics training, Japan, August 2022</span></figcaption></figure><figure><div class="ph"><img src="japan-melon.jpg" alt="Hydroponic melon greenhouse" loading="lazy"></div><figcaption>Hydroponic melon greenhouse<span>Field visit during hydroponics training, Shimane University, Japan, 2022</span></figcaption></figure><figure><div class="ph"><img src="japan-plantfactory.jpg" alt="Indoor hydroponic growing system" loading="lazy"></div><figcaption>Indoor hydroponic growing system<span>Plant factory visit, Shimane University, Japan, 2022</span></figcaption></figure></div><div class="gal" id="gp-bd" role="tabpanel" aria-labelledby="gt-bd" data-g="bd" hidden=""><figure><div class="ph"><img src="bari-tv-interview.jpg" alt="Interview on national television" loading="lazy"></div><figcaption>Interview on national television<span>Off-season dragon fruit production · ARS, Khulshi, Chattogram, 2021</span></figcaption></figure><figure><div class="ph"><img src="bari-dragon-lighting.jpg" alt="Off-season dragon fruit under night lighting" loading="lazy"></div><figcaption>Off-season dragon fruit under night lighting<span>Artificial-lighting experiment · ARS, Khulshi, Chattogram, 2021</span></figcaption></figure><figure class="wide"><div class="ph"><img src="bari-dragon-farm.jpg" alt="Taking technology to farmers’ fields" loading="lazy"></div><figcaption>Taking technology to farmers’ fields<span>With Dr A.S.M. Harunor Rashid · BARI Dragon fruit-1 orchard, Fatikchhari, Chattogram, 2020</span></figcaption></figure><figure><div class="ph"><img src="bari-strawberry.jpg" alt="Soilless strawberry production" loading="lazy"></div><figcaption>Soilless strawberry production<span>Hydroponics at BARI, 2020</span></figcaption></figure><figure><div class="ph"><img src="bari-guava-crossing.jpg" alt="Hybridising guava" loading="lazy"></div><figcaption>Hybridising guava<span>Improving the fruit shape of seedless BARI Peyara-4, 2020</span></figcaption></figure><figure><div class="ph"><img src="bari-broccoli.jpg" alt="Teaching deheading for broccoli seed production" loading="lazy"></div><figcaption>Teaching deheading for broccoli seed production<span>Demonstration for BARI Scientific Assistants, January 2023</span></figcaption></figure><figure class="wide"><div class="ph"><img src="bari-speedbreeding.jpg" alt="Speed breeding laboratory, BARI" loading="lazy"></div><figcaption>Speed breeding laboratory, BARI<span>With my MS supervisor, Dr Shalim Uddin · crossing brassicas under LED lighting</span></figcaption></figure></div></div>
   </div>
 </section>
 
@@ -639,6 +656,7 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
   <div class="wrap"><small>© 2026 Md Golam Azam</small></div>
 </footer>
 
+<a href="#top" class="totop" aria-label="Back to top" hidden><span aria-hidden="true">↑</span> Top</a>
 <script>
 {
   const NS='http://www.w3.org/2000/svg';
@@ -674,24 +692,37 @@ footer small{display:block;margin-top:28px;color:#e9d9a6;font-size:13px}
 
   // Built-in photos (seen by every visitor); photos added through the form follow them
   const photos=[
-    {wide:1,src:'bari-speedbreeding.jpg',cap:'Speed breeding laboratory, BARI',sub:'With my MS supervisor, Dr Shalim Uddin · crossing brassicas under LED lighting'},
-    {src:'wahsf.jpg',cap:'Presenting my PhD research',sub:'WA Horticulture Science Forum, Bunbury, August 2026'},
-    {wide:1,src:'apbc2025.jpg',cap:'With Dr Sultan Mia at APBC 2025',sub:'DPIRD stall · sensory evaluation of apple breeding lines, Fremantle, June 2025'},
-    {src:'photo3.jpg',cap:'Red-fruited apples near harvest',sub:'Orchard fieldwork, Western Australia'},
-    {src:'photo6.jpg',cap:'Hand-crossing apple blossoms',sub:'Controlled pollination at full bloom'},
-    {src:'photo4.jpg',cap:'Preparing samples at the bench',sub:'Laboratory work'},
-    {src:'photo5.jpg',cap:'Extraction in the fume hood',sub:'Laboratory work'},
-    {src:'photo2.jpg',cap:'With Dr Sultan Mia',sub:'PhD co-supervisor · orchard fieldwork, Western Australia'},
-    {src:'photo7.jpg',cap:'Leaf collection from glasshouse seedlings',sub:'Sampling for marker-assisted selection'},
-    {src:'apples-bench.jpg',cap:'With Cripps Pink apples',sub:'The fruit at the heart of my PhD'},
-    {pos:'center 62%',src:'japan-lab.jpg',cap:'Lab work at Shimane University',sub:'Hydroponics training, Japan, August 2022'},
-    {src:'japan-melon.jpg',cap:'Hydroponic melon greenhouse',sub:'Field visit during hydroponics training, Shimane University, Japan, 2022'},
-    {src:'japan-plantfactory.jpg',cap:'Indoor hydroponic growing system',sub:'Plant factory visit, Shimane University, Japan, 2022'}
+    {g:'wa',src:'wahsf.jpg',cap:'Presenting my PhD research',sub:'WA Horticulture Science Forum, Bunbury, August 2026'},
+    {g:'wa',src:'apbc2025.jpg',cap:'With Dr Sultan Mia at APBC 2025',sub:'DPIRD stall · sensory evaluation of apple breeding lines, Fremantle, June 2025'},
+    {g:'wa',src:'photo3.jpg',cap:'Red-fruited apples near harvest',sub:'Orchard fieldwork, Western Australia'},
+    {g:'wa',src:'photo6.jpg',cap:'Collecting leaf samples for DNA extraction',sub:'Orchard sampling at full bloom, Western Australia'},
+    {g:'wa',src:'photo4.jpg',cap:'Preparing samples at the bench',sub:'Laboratory work'},
+    {g:'wa',src:'photo5.jpg',cap:'Extraction in the fume hood',sub:'Laboratory work'},
+    {g:'wa',src:'photo2.jpg',cap:'With Dr Sultan Mia',sub:'PhD co-supervisor · orchard fieldwork, Western Australia'},
+    {g:'wa',src:'photo7.jpg',cap:'Leaf collection from glasshouse seedlings',sub:'Sampling for marker-assisted selection'},
+    {g:'wa',src:'apples-bench.jpg',cap:'With Cripps Pink apples',sub:'The fruit at the heart of my PhD'},
+    {pos:'center 62%',g:'jp',src:'japan-lab.jpg',cap:'Lab work at Shimane University',sub:'Hydroponics training, Japan, August 2022'},
+    {g:'jp',src:'japan-melon.jpg',cap:'Hydroponic melon greenhouse',sub:'Field visit during hydroponics training, Shimane University, Japan, 2022'},
+    {g:'jp',src:'japan-plantfactory.jpg',cap:'Indoor hydroponic growing system',sub:'Plant factory visit, Shimane University, Japan, 2022'},
+    {g:'bd',src:'bari-tv-interview.jpg',cap:'Interview on national television',sub:'Off-season dragon fruit production · ARS, Khulshi, Chattogram, 2021'},
+    {g:'bd',src:'bari-dragon-lighting.jpg',cap:'Off-season dragon fruit under night lighting',sub:'Artificial-lighting experiment · ARS, Khulshi, Chattogram, 2021'},
+    {wide:1,g:'bd',src:'bari-dragon-farm.jpg',cap:'Taking technology to farmers\u2019 fields',sub:'With Dr A.S.M. Harunor Rashid · BARI Dragon fruit-1 orchard, Fatikchhari, Chattogram, 2020'},
+    {g:'bd',src:'bari-strawberry.jpg',cap:'Soilless strawberry production',sub:'Hydroponics at BARI, 2020'},
+    {g:'bd',src:'bari-guava-crossing.jpg',cap:'Hybridising guava',sub:'Improving the fruit shape of seedless BARI Peyara-4, 2020'},
+    {g:'bd',src:'bari-broccoli.jpg',cap:'Teaching deheading for broccoli seed production',sub:'Demonstration for BARI Scientific Assistants, January 2023'},
+    {wide:1,g:'bd',src:'bari-speedbreeding.jpg',cap:'Speed breeding laboratory, BARI',sub:'With my MS supervisor, Dr Shalim Uddin · crossing brassicas under LED lighting'}
   ];
   const renderGal=()=>{
     const el=document.getElementById('gal');
-    el.innerHTML=photos.map(p=>`<figure${p.wide?' class="wide"':''}><div class="ph"><img src="${p.src}" alt="${p.cap}" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:''}></div><figcaption>${p.cap}<span>${p.sub}</span></figcaption></figure>`).join('')
-      +dbPhotos.map(p=>`<figure><div class="ph"><img src="/_blob/${esc(encodeURIComponent(p.assetId))}" alt="${esc(p.cap)}" loading="lazy"></div><figcaption>${esc(p.cap)}<span>${esc(p.sub)}</span>${isOwner?`<button type="button" class="del" data-ph="${esc(p.id)}">Remove</button>`:''}</figcaption></figure>`).join('');
+    const fig=p=>`<figure${p.wide?' class="wide"':''}><div class="ph"><img src="${p.src}" alt="${p.cap}" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:''}></div><figcaption>${p.cap}<span>${p.sub}</span></figcaption></figure>`;
+    const dbFig=p=>`<figure><div class="ph"><img src="/_blob/${esc(encodeURIComponent(p.assetId))}" alt="${esc(p.cap)}" loading="lazy"></div><figcaption>${esc(p.cap)}<span>${esc(p.sub)}</span>${isOwner?`<button type="button" class="del" data-ph="${esc(p.id)}">Remove</button>`:''}</figcaption></figure>`;
+    const groups=[['wa','PhD research','Western Australia'],['jp','Hydroponics training','Japan'],['bd','Crop improvement','BARI, Bangladesh']];
+    const sets=groups.map(([id,n,w])=>({id,n,w,html:photos.filter(p=>p.g===id).map(fig).join(''),c:photos.filter(p=>p.g===id).length}));
+    if(dbPhotos.length)sets.push({id:'more',n:'More photos',w:'',html:dbPhotos.map(dbFig).join(''),c:dbPhotos.length});
+    const cur=(el.querySelector('.gal:not([hidden])')||{}).dataset?.g||sets[0].id;
+    const act=sets.some(x=>x.id===cur)?cur:sets[0].id;
+    document.getElementById('galTabs').innerHTML=sets.map(x=>`<button type="button" role="tab" id="gt-${x.id}" aria-controls="gp-${x.id}" aria-selected="${x.id===act}" data-g="${x.id}"><b>${x.n}</b>${x.w?`<span>${x.w}</span>`:''}<em>${x.c}</em></button>`).join('');
+    el.innerHTML=sets.map(x=>`<div class="gal" id="gp-${x.id}" role="tabpanel" aria-labelledby="gt-${x.id}" data-g="${x.id}"${x.id===act?'':' hidden'}>${x.html}</div>`).join('');
   };
   const doiTxt=d=>{d=String(d||'').trim();return /^10\.\S+$/.test(d)?` doi:<a href="https://doi.org/${esc(encodeURI(d))}">${esc(d)}</a>`:'';};
   const vanc=(y,a,t,j,d)=>{const m=String(j).match(/^(.*?)\s(\d+(?:\(\d+\))?(?::[\d–-]+)?)(.*)$/);const jn=m?m[1]:j,vol=m?m[2]:'',tail=m?m[3]:'';return `${String(a).replace(/\.$/,'')}. ${t}. <i>${jn}</i>. ${y}${vol?';'+vol:''}.${tail}${doiTxt(d)}`;};
@@ -789,6 +820,14 @@ function set(o){m.classList.toggle("shown",o);b.setAttribute('aria-expanded',o?'
 b.addEventListener('click',function(){set(!m.classList.contains("shown"));});
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
+
+(function(){var t=document.querySelector('.totop');if(!t)return;
+function f(){t.hidden=window.scrollY<700;}window.addEventListener('scroll',f,{passive:true});f();
+t.addEventListener('click',function(e){e.preventDefault();window.scrollTo(0,0);});})();
+
+document.getElementById('galTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;const g=b.dataset.g;
+  document.querySelectorAll('#galTabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.g===g));
+  document.querySelectorAll('#gal .gal').forEach(x=>x.hidden=x.dataset.g!==g);});
 </script>
 </body>
 </html>
