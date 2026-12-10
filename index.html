@@ -384,6 +384,9 @@ footer{padding-bottom:max(84px,6vw)!important}
 .trntabs .ti{padding:0;box-sizing:border-box}.trntabs .ti svg{display:block}
 .trntabs .ti svg{transform:scale(1.05)}
 @media(max-width:600px){.trntabs button{align-content:start!important}}
+.edurow{grid-column:1/-1}
+@media(min-width:761px){.timeline.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-left:0;border-top:3px solid var(--red);padding-top:20px;margin-top:14px}.timeline.edu li{padding:0}.timeline.edu li::before{left:0;top:-30px}}
+@media(max-width:760px){#career .wrap.two>div:nth-child(2){order:2}#career .edurow{order:1}}
 </style>
 </head>
 <body>
@@ -564,12 +567,6 @@ footer{padding-bottom:max(84px,6vw)!important}
         <li><div class="when">Aug 2013 – present</div><h3>Scientific Officer (Plant Breeding), Bangladesh Agricultural Research Institute</h3><p>Planning research programmes around farmers' needs, running breeding and evaluation trials, analysing data, and reporting and presenting results. Developed 25 research programmes (2015–2022) and executed 37 (2013–2023), mostly at the Chattogram research station.</p></li>
         <li><div class="when">Oct 2013 – Sep 2016</div><h3>Investigator, Crop Intensification, CRP – Hill Agriculture Project</h3><p>Field experiments on farmers' fields and hill slopes in the Chattogram Hill Tracts; training programmes and field days for farmers on modern cultivation techniques.</p></li>
       </ul>
-      <h3 style="margin-top:28px">Education</h3>
-      <ul class="timeline">
-        <li><div class="when">PhD, 2024 – present</div><h3>Plant genomics, The University of Western Australia</h3></li>
-        <li><div class="when">MS, 2018</div><h3>Genetics and Plant Breeding, Bangabandhu Sheikh Mujibur Rahman Agricultural University, Gazipur</h3><p>CGPA 3.99 / 4.00</p></li>
-        <li><div class="when">BSc Ag (Hons), 2011</div><h3>Sher-e-Bangla Agricultural University, Dhaka</h3><p>CGPA 3.88 / 4.00</p></li>
-      </ul>
     </div>
     <div>
       <h2>Supervisors</h2>
@@ -580,6 +577,14 @@ footer{padding-bottom:max(84px,6vw)!important}
       </div>
       <h3 style="margin-top:32px">Service</h3>
       <p>Peer reviewer for <em>Genetic Resources</em> (ECPGR).</p>
+    </div>
+    <div class="edurow">
+      <h3>Education</h3>
+      <ul class="timeline edu">
+        <li><div class="when">PhD, 2024 – present</div><h3>Plant genomics, The University of Western Australia</h3></li>
+        <li><div class="when">MS, 2018</div><h3>Genetics and Plant Breeding, Bangabandhu Sheikh Mujibur Rahman Agricultural University, Gazipur</h3><p>CGPA 3.99 / 4.00</p></li>
+        <li><div class="when">BSc Ag (Hons), 2011</div><h3>Sher-e-Bangla Agricultural University, Dhaka</h3><p>CGPA 3.88 / 4.00</p></li>
+      </ul>
     </div>
   </div>
 </section>
