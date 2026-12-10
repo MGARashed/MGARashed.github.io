@@ -387,6 +387,15 @@ footer{padding-bottom:max(84px,6vw)!important}
 .edurow{grid-column:1/-1}
 @media(min-width:761px){.timeline.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-left:0;border-top:3px solid var(--red);padding-top:20px;margin-top:14px}.timeline.edu li{padding:0}.timeline.edu li::before{left:0;top:-30px}}
 @media(max-width:760px){#career .wrap.two>div:nth-child(2){order:2}#career .edurow{order:1}}
+#news.band{padding-top:clamp(10px,1.2vw,16px);padding-bottom:clamp(10px,1.2vw,16px)}
+.newsbar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 28px;align-items:center;border:1px solid var(--line,#e6e0d0);border-left:4px solid #e0b100;border-radius:0 12px 12px 0;padding:14px 20px;background:#fffdf6}
+.newsbar h2{margin:0;font-size:22px;white-space:nowrap}
+.news{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 24px}
+.news li{display:flex;gap:12px;align-items:flex-start}
+.news time{flex:none;background:#2b2b2b;color:#e0b100;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;margin-top:2px;white-space:nowrap}
+.news b{display:block;font-size:15px;line-height:1.35}
+.news span{display:block;font-size:13.5px;color:var(--soft);line-height:1.4;margin-top:2px}
+@media(max-width:760px){.newsbar{grid-template-columns:minmax(0,1fr);padding:12px 14px}.newsbar h2{font-size:20px}}
 </style>
 </head>
 <body>
@@ -441,6 +450,18 @@ footer{padding-bottom:max(84px,6vw)!important}
     </div>
   </div>
 </header>
+
+<section class="band" id="news" aria-labelledby="newsH">
+  <div class="wrap">
+    <div class="newsbar">
+      <h2 id="newsH">Latest news</h2>
+      <ul class="news">
+        <li><time datetime="2026-11">Nov 2026</time><div><b>Completed a 3-day Nanopore sequencing workshop</b><span>Curtin University, Perth · 17–19 November 2026</span></div></li>
+        <li><time datetime="2026-08">Aug 2026</time><div><b>Talk at the WA Horticulture Science Forum</b><span>Bunbury, WA · 18 August 2026 · My Cripps Pink PhD research</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
 <section class="band" id="research">
   <div class="wrap">
